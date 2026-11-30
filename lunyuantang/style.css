@@ -118,3 +118,23 @@ h2::before{content:"";width:4px;height:24px;background:var(--brick);flex:none}
 .brand{background:#f4efdc;border-radius:6px;padding:3px 10px}
 .site-header .btn-line{background:var(--brick-deep);border-color:#f4ecd8;box-shadow:none}
 .site-footer{background:var(--brick);color:#f4e3d6;border-top:0}
+
+/* ---------- 客人真實回饋（可收合） ---------- */
+.reviews{border:1px solid var(--brick);border-radius:8px;background:var(--paper-2);overflow:hidden}
+.reviews summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 18px;font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:.08em;color:var(--brick);background:var(--paper-2)}
+.reviews[open] summary{border-bottom:1px solid rgba(139,46,36,.35)}
+.reviews summary::-webkit-details-marker{display:none}
+.reviews summary::after{content:"＋";font-family:var(--sans);font-weight:700}
+.reviews[open] summary::after{content:"－"}
+.review-list{padding:16px 16px 6px}
+.review{position:relative;margin:0 0 14px;padding:16px 16px 14px 18px;background:#fbf8ec;border-left:4px solid var(--brick);border-radius:4px;font-size:16px;line-height:1.85}
+.review::before{content:"「";position:absolute;top:-6px;right:10px;font-family:var(--serif);font-size:40px;color:rgba(139,46,36,.18)}
+.review p{margin:0 0 6px}
+.review p:last-child{margin-bottom:0}
+.review.chat p{display:block;max-width:88%;padding:6px 12px;border-radius:14px;margin-bottom:8px}
+.review.chat .c{background:#fff;border:1px solid rgba(184,149,90,.5)}
+.review.chat .t{margin-left:auto;background:var(--brick);color:#fff}
+.review.chat .t::before{content:"老師：";font-size:13px;opacity:.85}
+.reviews .review-shot{display:block;width:100%;height:auto;margin:0 0 14px;border-radius:10px;border:1px solid rgba(139,46,36,.18);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.reviews .review-shot:last-child{margin-bottom:0}
