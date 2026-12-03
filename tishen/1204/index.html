@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>你向月老下的單，現在是什麼狀態？・解析頁</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2d2d2c;--cream:#f9f5f2;--accent:#c4643c;--muted:#8f8780;--line:#e6dfd8;--green:#06c755}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+.serif{font-family:"Noto Serif TC",serif}
+em{font-style:normal;color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{background:var(--ink);color:#fff;text-align:center;padding:64px 20px 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:40%;width:260px;height:260px;border:1px solid rgba(255,255,255,.07);border-radius:50%}
+.tagbox{display:inline-block;border:1px solid rgba(255,255,255,.35);padding:7px 16px;font-size:12px;letter-spacing:.32em;color:#d8d2cc;margin-bottom:26px}
+.hero h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(30px,8.6vw,44px);line-height:1.38;letter-spacing:.02em}
+.hero .sub{margin-top:20px;font-size:14px;line-height:1.9;color:#bdb6af;letter-spacing:.08em}
+.brand{margin-top:34px;font-size:12px;letter-spacing:.4em;color:#77716b;font-family:"Noto Serif TC",serif}
+/* choose */
+.choose{padding:48px 0 12px;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.34em;color:var(--accent)}
+.choose h2{font-family:"Noto Serif TC",serif;font-weight:700;font-size:24px;margin:12px 0 14px}
+.choose p{font-size:13.5px;line-height:1.9;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:3px;padding:14px 10px 16px;cursor:pointer;text-align:center;transition:.2s;-webkit-tap-highlight-color:transparent}
+.card .opt{font-size:11px;letter-spacing:.3em;color:var(--muted);margin-bottom:10px}
+.card img{width:100%;max-width:200px;aspect-ratio:4/5;object-fit:cover;display:block;margin:0 auto}
+.card .btn{display:inline-block;margin-top:12px;border:1px solid var(--ink);padding:6px 14px;font-size:12px;letter-spacing:.2em;color:var(--ink);background:#fff;transition:.2s}
+.card.on{border-color:var(--accent);background:#fff7f3}
+.card.on .btn{background:var(--accent);border-color:var(--accent);color:#fff}
+/* result */
+.result{display:none;border-top:1px solid var(--line);margin-top:36px;padding:32px 0 8px}
+.result.show{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rhead{display:flex;gap:16px;align-items:flex-start}
+.rhead>div{flex:1;min-width:0}
+.rsub,.rtitle{overflow-wrap:anywhere}
+body{overflow-x:hidden}
+.rhead img{width:104px;aspect-ratio:4/5;object-fit:cover;flex:none}
+.rlabel{font-size:11px;letter-spacing:.28em;color:var(--accent)}
+.rtitle{font-family:"Noto Serif TC",serif;font-weight:900;font-size:23px;line-height:1.35;margin:8px 0 6px}
+.rsub{font-family:"Noto Serif TC",serif;font-weight:700;font-size:15px;line-height:1.6;color:var(--accent)}
+.meta{display:flex;gap:10px;margin-top:12px;font-size:12.5px;line-height:1.7;align-items:baseline}
+.meta .k{flex:none;color:var(--muted);letter-spacing:.14em;font-size:11.5px}
+.meta .stars{color:var(--accent);letter-spacing:.12em;font-size:16px}
+.meta .v{color:#4a4541}
+.rbody{background:#fff;border:1px solid var(--line);border-radius:3px;padding:24px 20px;margin-top:22px}
+.rbody p{font-size:15px;line-height:1.95;margin-bottom:14px;color:#3a3633}
+.rbody p:last-child{margin-bottom:0}
+.rbody b{color:var(--ink);font-weight:700}
+.rsum{background:var(--ink);color:#fff;padding:20px 20px 22px;margin-top:16px}
+.rsum .k{font-size:11px;letter-spacing:.28em;color:var(--accent);margin-bottom:8px}
+.rsum .t{font-size:14.5px;line-height:1.9;color:#e7e1db}
+.rsum .s{font-family:"Noto Serif TC",serif;font-weight:700;font-size:17px;line-height:1.7;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.racts{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.racts a{border:1px solid var(--line);background:#fff;padding:9px 14px;font-size:12.5px;letter-spacing:.14em;color:var(--ink);text-decoration:none}
+/* footer */
+.foot{background:var(--ink);color:#fff;text-align:center;padding:56px 20px 44px;margin-top:48px}
+.foot h3{font-family:"Noto Serif TC",serif;font-weight:700;font-size:22px}
+.foot h4{font-family:"Noto Serif TC",serif;font-weight:700;font-size:22px;color:var(--accent);margin-top:6px}
+.line{display:inline-block;margin-top:28px;background:var(--green);color:#fff;text-decoration:none;padding:14px 30px;font-size:14px;letter-spacing:.16em;font-weight:500;border-radius:2px}
+.foot .brand{margin-top:26px}
+/* float */
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;z-index:9}
+.fab button{width:38px;height:38px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
+@media (min-width:640px){.grid{gap:16px}.rhead>div{flex:1;min-width:0}
+.rsub,.rtitle{overflow-wrap:anywhere}
+body{overflow-x:hidden}
+.rhead img{width:150px}.rtitle{font-size:27px}.hero{padding:84px 20px 64px}}
+</style></head>
+<body>
+<header class="hero" id="top">
+  <div class="tagbox" id="tag"></div>
+  <h1 id="h1"></h1>
+  <div class="sub" id="sub"></div>
+  <div class="brand" id="brand1"></div>
+</header>
+<main class="wrap">
+  <section class="choose" id="choose">
+    <div class="eyebrow">CHOOSE YOUR CARD</div>
+    <h2>憑<em>第一直覺</em>選一張牌</h2>
+    <p id="q"></p><p id="hint"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section class="result" id="result"></section>
+</main>
+<footer class="foot" id="book">
+  <h3>加入官方Line</h3><h4>預約專屬個人解析</h4>
+  <a class="line" id="line" target="_blank" rel="noopener">✦ 論緣堂官方LINE</a>
+  <div class="brand" id="brand2"></div>
+</footer>
+<div class="fab"><button aria-label="上" onclick="scrollTo({top:0})">↑</button><button aria-label="下" onclick="scrollTo({top:document.body.scrollHeight})">↓</button></div>
+<script id="data" type="application/json">{"slug":"1204","date":"2026-12-04","page_title":"你向月老下的單，現在是什麼狀態？・解析頁","series":"月老訂單","type_label":"大眾占卜","headline":"你向月老下的單，現在是什麼狀態？","headline_break_after":"你向月老下的單，","keyword":"","subtitle":"你上次向月老許的願\n還記得嗎？\n希望對方長得好看、個性好\n有責任感，最好還能懂你的情緒","brand":"論緣堂 msjtwoo","question":"選一張最有感覺的牌","pick_hint":"點選你在輪播中選的那張牌","result_short_label":"牌卡","line_url":"https://lin.ee/y6Pv4v8","cards":[{"title":"心裡有把尺，\n審核還能調整","subtitle":"標準清楚是優點，但若每位都太快退件，\n緣分會停在清單上","meta_label":"姻緣進度指數","meta_value":"★☆☆☆☆","body":["訂單狀態：訂單內容已經寫好，目前停在你自己的審核階段；這個階段還有機會調整，只是現在還沒讓任何人真正進入備貨。","這組的好處是，你很清楚自己要什麼。價值觀、底線和感情裡的原則，你都說得出口，也很會把話講清楚。認識新對象時，你能很快聊到彼此的想法和生活規劃。例如在交友軟體上，你從幾句對話就能看出對方是否認真；朋友介紹的人，你見一次面就大致知道合不合適。","但這組最大的問題是，標準一旦對不上，你容易整段推翻、重新開始，感情因此一直養不起來。例如聊了兩三個星期，因為對方一句價值觀不同的話，你就結束了整段互動。也可能每次約完會，都拿著心中的清單逐項比對，扣了分就不再聯絡。還有一種情況是訊息往來很頻繁、話題也多，卻一直沒有真正見面，沒有累積共同的回憶，熱度過了三週自然散去。","所以這組目前的進度，比較偏向你自己怎麼看待感情、怎麼使用這份清單，外面也還沒進入真正推進的階段。好消息是，這個養不起來的狀態還沒有定死，你仍有機會調整審核的方式，讓感情重新有空間長大。"],"summary_label":"月老指引","summary":"這個月把許願清單重新整理一次。底線留下兩三項，例如責任感和尊重；其他的外貌、興趣、生活習慣，改列為偏好。遇到符合底線的人，至少相處三次再決定去留。","summary_strong":"清單可以保護你，但也要留一點空間，感情才養得起來。","img":"img/card1.jpg"},{"title":"有人靠近，心卻反覆","subtitle":"緣分確實在出貨，\n但問題還在，進度會進進退退","meta_label":"姻緣進度指數","meta_value":"★★★★☆","body":["訂單狀態：訂單已經出貨，身邊也有人靠近；只是問題沒有消失，你的心情會一下確認、一下又開始懷疑，進度因此走得不平順。","這一組比較容易遇到人。你最近人緣不錯，自己也知道想要什麼樣的感情，願意付出行動去經營。靠近你的人多半務實、有行動力，也有一定的魅力。例如朋友聚會上有人主動要你的聯絡方式，同事或朋友介紹了一位條件不錯的對象，或是一位認識很久的人，突然開始頻繁找你聊天。","但這組最需要注意的是，問題仍然存在，心理狀態也會反反覆覆。你可能剛覺得這個人可以，過不久又覺得好像不是這麼一回事，於是又退回觀望。例如對方回訊息慢了一點，你就開始猜他是不是同時在聯絡別人；才剛把這份不安壓下去，朋友隨口說一句這個人好像不太可靠，信心又被動搖。身邊也可能有人在背後比較或傳話，讓原本單純的互動變得複雜。工作太累的時候，你還可能推掉難得的邀約，或約會時精神不佳，讓對方誤以為你沒有興趣。整體會呈現時好時壞、確認了又推翻的節奏。","有人靠近是真的，進度卻會被反覆的心情和還沒解決的問題拖住。接下來能不能往下走，要看你有沒有把猜疑和疲憊先放下。"],"summary_label":"月老指引","summary":"有人靠近時，先看對方連續兩到三週的實際行動，再決定要不要採信一時的感覺或旁人的說法。感到疲累時先好好休息，再安排見面，避免在心情來回的時候做決定。","summary_strong":"緣分已經送到門口，簽收之前，先讓自己的心安定下來。","img":"img/card2.jpg"},{"title":"條件相符的人正在靠近，\n口碑與責任感兼具","subtitle":"長久封閉的局面開始鬆動，\n只是還需要一點時間","meta_label":"姻緣進度指數","meta_value":"★★★★☆","body":["訂單狀態：商品品質與許願清單高度吻合，正在突破原本的阻礙，逐步往你的方向移動。","這組的好消息是，你要的條件有機會真的出現。對方可能是做事踏實、重承諾、經濟基礎不錯、風評也好的人，很符合許願時提到的責任感。例如工作上認識的合作對象、朋友口中一致稱讚的人，或是由長輩、家人介紹的對象。你自己的人品與專業也受到肯定，別人對你的印象很好，讓整個相處過程帶著輕鬆愉快的氣氛。另外，過去一直沒有進展的交友圈或心態，現在出現了出口，有機會獲得旁人的協助，例如有人主動邀你參加聚會，或幫你牽線。","但這組最需要注意的是，條件和口碑太好，容易讓你還沒相處就先放大期待，而忽略自己心裡有沒有來電的感覺。例如朋友一直稱讚對方，你還沒見面就已經把對方當成理想對象。也可能見面之後聊得很客氣，卻像在面試，缺少心跳加速的感覺。還有一種情況是你太在意自己在對方心中的形象，不敢說出真正的想法和情緒，關係因此停在客氣的階段。再加上封閉的局面是慢慢鬆動，進度不會一夜之間大幅推進。","所以這組要把條件放在一旁，專心感受相處的時候自己是否放鬆。"],"summary_label":"月老指引","summary":"多參加朋友介紹和工作場合的聚會。每次見面之後，問問自己跟對方相處時有沒有輕鬆自在，再決定要不要繼續。","summary_strong":"條件好的人值得認識，感覺對的人才值得留下。","img":"img/card3.jpg"},{"title":"標準高、位置也高，\n出手慢了半拍","subtitle":"低潮正在過去，\n訂單需要你自己按下確認","meta_label":"姻緣進度指數","meta_value":"★★★☆☆","body":["訂單狀態：訂單仍然有效，剛從延遲期恢復運作，正在等你按下下一步的確認鍵。","這組的好消息是，前一段時間感情上的失落與疲憊正在減輕，整體狀況回到比較平順的軌道。你對感情很有想法，希望對方有擔當，也能懂你的情緒，這份期待有它的價值。例如你最近不再那麼常為感情低落，開始願意參加聚會，過去的失望慢慢淡去。朋友也發現你氣色變好，開始主動幫你留意合適的對象。","但這組最大的問題是，你對自己的位置看得很重，出手的決心卻不夠。例如對方先傳訊息示好，你想再等他主動一次，結果對方轉身去關心別人。對方追得比較積極時，你又覺得被管、被推著走，直接往後退。還有一種情況是你明明有好感，卻怕被拒絕、怕丟面子，只在動態上按讚，一直沒有開口。甚至想用最少的力氣換到最好的對象，把約會一再往後延。再加上狀況只是回到正軌，還沒有完全恢復，現在也很容易高估自己已經準備好了。","所以這組的訂單沒有問題，需要補上的是你自己的主動。"],"summary_label":"月老指引","summary":"每週替自己設定一個小行動，例如主動約一次飯，或主動回覆一次訊息。先放下面子，由你先開口一次，看看對方的反應。","summary_strong":"訂單已經在路上，簽收這一步沒有人能替你完成。","img":"img/card4.jpg"}]}</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const hl=(s,k)=>k?s.split(k).join('<em>'+k+'</em>'):s;
+const $=id=>document.getElementById(id);
+$('tag').textContent=`${D.type_label} · ${D.series}`;
+let h=esc(D.headline);if(D.headline_break_after)h=h.replace(esc(D.headline_break_after),esc(D.headline_break_after)+'<br>');
+$('h1').innerHTML=hl(h,esc(D.keyword));
+$('sub').innerHTML=rich(D.subtitle);
+$('brand1').textContent=$('brand2').textContent=D.brand;
+$('q').innerHTML=rich(D.question);$('hint').textContent=D.pick_hint;
+$('line').href=D.line_url;
+$('grid').innerHTML=D.cards.map((c,i)=>`<div class="card" data-i="${i}" role="button" tabindex="0"><div class="opt">選項 ${i+1}</div><img src="${esc(c.img)}" alt="選項 ${i+1}" loading="lazy"><span class="btn">查看解析</span></div>`).join('');
+function pick(i,scroll){
+  document.querySelectorAll('.card').forEach(el=>el.classList.toggle('on',+el.dataset.i===i));
+  const c=D.cards[i],r=$('result');
+  const meta=c.rating!=null?`<span class="stars">${'★'.repeat(c.rating)}${'☆'.repeat(5-c.rating)}</span><span class="v">${c.rating}/5</span>`:`<span class="v">${rich(c.meta_value)}</span>`;
+  r.innerHTML=`<div class="rhead"><img src="${esc(c.img)}" alt=""><div>
+    <div class="rlabel">CARD 0${i+1} · ${esc(D.result_short_label)}解析</div>
+    <div class="rtitle">${rich(c.title)}</div><div class="rsub">${rich(c.subtitle)}</div>
+    <div class="meta"><span class="k">${esc(c.meta_label)}</span>${meta}</div></div></div>
+    <div class="rbody">${c.body.map(p=>`<p>${rich(p)}</p>`).join('')}</div>
+    <div class="rsum">${c.summary_label?`<div class="k">${esc(c.summary_label)}</div>`:''}${c.summary?`<div class="t">${rich(c.summary)}</div>`:''}${c.summary_strong?`<div class="s">${rich(c.summary_strong)}</div>`:''}</div>
+    <div class="racts"><a href="#choose">↑ 重新選牌</a><a href="#book">預約個人解析 ↓</a></div>`;
+  r.classList.add('show');
+  if(scroll)r.scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#card'+(i+1));
+}
+document.querySelectorAll('.card').forEach(el=>{el.onclick=()=>pick(+el.dataset.i,true);el.onkeydown=e=>{if(e.key==='Enter')pick(+el.dataset.i,true)}});
+const m=location.hash.match(/^#card([1-4])$/);if(m)pick(+m[1]-1,false);
+</script></body></html>
