@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8b2e24">
+<title>桑頂多吉帕姆｜第二世到第十二世女活佛｜論緣堂</title>
+<meta name="description" content="六百年前，西藏出現一條極為罕見的女性活佛傳承——桑頂多吉帕姆。走進第二世到第十二世的故事：立寺、傳說、宮廷，一直到走進現代歷史。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6efe4;
+  --paper-2:#fffaf3;
+  --ink:#1c1612;
+  --ink-soft:#5a5248;
+  --brick:#8b2e24;
+  --brick-deep:#6e2219;
+  --gold:#b8955a;
+  --gold-soft:#e8d5b0;
+  --line:#06c755;
+  --chip:#f3e6d2;
+  --shadow:0 10px 28px rgba(28,22,18,.08);
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 500px at 10% -10%,rgba(184,149,90,.18),transparent 55%),
+    radial-gradient(900px 420px at 110% 8%,rgba(139,46,36,.08),transparent 50%),
+    var(--paper);
+  line-height:1.8;
+  font-size:17px;
+  -webkit-text-size-adjust:100%;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:var(--brick)}
+.wrap{width:min(720px,100%);margin:0 auto;padding:0 20px}
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:var(--paper);
+  border-bottom:1px solid rgba(139,46,36,.18);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 18px;
+  min-height:65px;
+}
+.brand{display:flex;align-items:center;text-decoration:none;color:inherit;min-height:44px}
+.brand img{height:48px;width:auto}
+.btn-line{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--brick);color:#fff;text-decoration:none;font-weight:700;
+  border-radius:999px;padding:9px 16px;font-size:14px;white-space:nowrap;
+  border:1px solid var(--brick-deep);letter-spacing:.04em;
+  box-shadow:0 2px 0 var(--brick-deep);
+}
+.btn-line svg{width:20px;height:20px;flex:none}
+.btn-line svg path:first-child{fill:var(--line)}
+.btn-line svg path:last-child{fill:#fff}
+.btn-line.big{font-size:18px;padding:16px 28px;width:100%;max-width:420px;box-shadow:0 8px 0 var(--brick-deep)}
+.hero{padding:36px 0 18px;text-align:center}
+.eyebrow{font-family:var(--serif);letter-spacing:.38em;font-size:13px;color:var(--brick);margin:0 0 10px}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(32px,9vw,52px);line-height:1.28;margin:0 0 14px;letter-spacing:.06em}
+.lead{margin:0 auto 14px;max-width:32em;color:var(--ink-soft);font-size:16.5px}
+.note{margin:0 auto;max-width:34em;font-size:13px;color:#7a7268}
+.note a{color:inherit}
+.explain{margin:0 auto 12px;max-width:30em;font-size:16.5px;color:var(--ink)}
+.rail{
+  position:sticky;top:65px;z-index:40;
+  margin:0 -20px 18px;
+  padding:10px 12px 12px;
+  background:var(--paper);
+  border-bottom:1px solid rgba(139,46,36,.12);
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.rail::-webkit-scrollbar{display:none}
+.rail-inner{display:flex;gap:8px;width:max-content;padding:0 8px}
+.rail a{
+  flex:none;width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;
+  text-decoration:none;color:var(--ink);
+  background:#fff;border:1px solid rgba(184,149,90,.4);
+  font-family:var(--serif);font-weight:700;font-size:15px;
+}
+.rail a.is-active{background:var(--brick);color:#fff;border-color:var(--brick)}
+.timeline{position:relative;padding:0 0 12px 0}
+.timeline::before{
+  content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(var(--gold-soft),var(--gold),transparent);
+}
+.card{
+  position:relative;
+  background:var(--paper-2);
+  border-radius:var(--radius);
+  padding:22px 20px 20px 28px;
+  margin:0 0 16px 28px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(184,149,90,.22);
+  scroll-margin-top:128px;
+  transition:box-shadow .35s ease, border-color .35s ease, transform .35s ease;
+}
+.card::before{
+  content:"";position:absolute;left:-23px;top:28px;width:14px;height:14px;
+  border-radius:50%;background:var(--gold);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--gold);
+}
+.card.is-focus{border-color:var(--brick);box-shadow:0 12px 32px rgba(139,46,36,.16);transform:translateY(-2px)}
+.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:6px}
+.num{font-family:var(--serif);font-weight:900;font-size:13px;letter-spacing:.18em;color:var(--brick)}
+.name{font-family:var(--serif);font-weight:900;font-size:clamp(24px,6.4vw,30px);line-height:1.3;margin:0}
+.dates{margin:0;font-size:13.5px;color:var(--ink-soft)}
+.dates a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.punch{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.45;margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{background:var(--chip);border-radius:999px;padding:4px 10px;font-size:12.5px;color:var(--brick-deep);font-weight:700}
+.card p{margin:0 0 10px;color:var(--ink)}
+.card p:last-child{margin-bottom:0}
+.fig{margin:14px 0 8px;border-radius:16px;overflow:hidden;background:#ece4d6}
+.fig img{width:100%;height:auto}
+.caption{margin:8px 0 0;font-size:12.5px;color:#7a7268;line-height:1.65}
+.caption a{color:inherit}
+.source-box{
+  margin-top:8px;padding:14px 16px;border-radius:16px;
+  background:#f3ece1;border:1px dashed rgba(139,46,36,.28);
+}
+.source-box p{margin:0 0 10px;font-size:15px;color:var(--ink-soft)}
+.source-box a{
+  display:inline-flex;align-items:center;gap:6px;
+  font-weight:700;text-decoration:none;
+  background:#fff;border:1px solid rgba(139,46,36,.2);
+  border-radius:999px;padding:8px 14px;font-size:14px;
+}
+.closing{
+  text-align:center;padding:28px 8px 12px;
+}
+.closing h2{font-family:var(--serif);font-weight:900;font-size:clamp(24px,6.5vw,34px);line-height:1.4;margin:0 0 12px}
+.closing p{margin:0 auto 18px;max-width:30em;color:var(--ink-soft)}
+.cta{
+  background:var(--paper-2);
+  border-radius:var(--radius);
+  padding:28px 22px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(184,149,90,.28);
+  display:flex;flex-direction:column;align-items:center;
+  margin-bottom:28px;
+}
+.cta .kicker{font-family:var(--serif);letter-spacing:.28em;font-size:12px;color:var(--brick);margin:0 0 8px}
+.site-footer{text-align:center;padding:8px 20px 100px;font-size:12.5px;color:#7a7268;line-height:1.7}
+.site-footer a{color:inherit}
+.float-line{position:fixed;right:14px;bottom:18px;z-index:60;padding:12px 16px;box-shadow:0 6px 18px rgba(31,27,22,.3);transition:opacity .2s ease,transform .2s ease}
+.float-line.is-hidden{opacity:0;pointer-events:none;transform:translateY(8px)}
+@media (min-width:720px){
+  .card{padding:26px 28px 24px 32px}
+  .timeline::before{left:27px}
+  .card{margin-left:36px}
+  .card::before{left:-27px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../lunyuantang/">
+    <img src="../lunyuantang/assets/logo.webp" alt="論緣堂">
+  </a>
+  <a class="btn-line" href="https://lin.ee/YxzXyc0" target="_blank" rel="noopener" data-goatcounter-click="line-nvhuofo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/><path fill="#06c755" d="M7 9h1.3v3.4h2v1.1H7zm4 0h1.3v4.5H11zm2.2 0h1.2l1.8 2.6V9h1.3v4.5h-1.2l-1.8-2.6v2.6h-1.3zM19 10.1h-2v.6h2v1.1h-2v.6h2v1.1h-3.3V9H19z"/></svg>
+    <span>找老師聊聊</span>
+  </a>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">桑頂多吉帕姆</p>
+    <h1>六百年，<br>十一位她</h1>
+    <p class="lead">六百年前，西藏出現了一條極為罕見的女性活佛傳承——桑頂多吉帕姆。她們一世一世被尋回、被認定，守著同一座寺院，也走過傳說、宮廷與戰亂。</p>
+    <p class="explain">這一頁會依序介紹桑頂多吉帕姆第二世到第十二世的女活佛。你可以直接往下看，一世一世讀她們的故事。</p>
+    <p class="note">各世年代整理自 <a href="https://treasuryoflives.org/incarnation/Samding-Dorje-Pakmo" target="_blank" rel="noopener">The Treasury of Lives</a>，部分史料版本不一，以「／」或「約」標示。</p>
+  </section>
+
+  <nav class="rail" aria-label="各世快速導覽">
+    <div class="rail-inner">
+      <a href="#gen-2">2</a>
+      <a href="#gen-3">3</a>
+      <a href="#gen-4">4</a>
+      <a href="#gen-5">5</a>
+      <a href="#gen-6">6</a>
+      <a href="#gen-7">7</a>
+      <a href="#gen-8">8</a>
+      <a href="#gen-9">9</a>
+      <a href="#gen-10">10</a>
+      <a href="#gen-11">11</a>
+      <a href="#gen-12">12</a>
+    </div>
+  </nav>
+
+  <div class="timeline">
+    <article class="card" id="gen-2">
+      <div class="who">
+        <span class="num">第二世</span>
+        <p class="dates"><a href="https://treasuryoflives.org/biographies/view/Kunga-Zangmo/13206" target="_blank" rel="noopener">1459－1502</a></p>
+      </div>
+      <h2 class="name">貢嘎桑莫</h2>
+      <p class="punch">如果沒有她，今天可能根本不會有這個名字。</p>
+      <div class="chips"><span class="chip">立寺之始</span><span class="chip">桑頂寺根據地</span></div>
+      <figure class="fig">
+        <img src="img/kunga-zangmo.jpg" width="650" height="680" alt="第二世貢嘎桑莫唐卡畫像">
+      </figure>
+      <p class="caption">唐卡畫像｜第二世 貢嘎桑莫。來源：<a href="https://commons.wikimedia.org/wiki/File:Kunga_Zangmo.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>（原圖來自 The Treasury of Lives）。標示為公有領域。</p>
+      <p>她被認定為第一世的轉世之後，在地方統治者支持下，把原本存在的一處寺院重新建立起來。</p>
+      <p>這座寺院就是後來的桑頂寺。從她開始，桑頂寺正式成為這條女性活佛傳承的根據地。</p>
+    </article>
+
+    <article class="card" id="gen-3">
+      <div class="who">
+        <span class="num">第三世</span>
+        <p class="dates"><a href="https://treasuryoflives.org/biographies/view/Third-Samding-Dorje-Pakmo-Nyendrak-Zangmo/13215" target="_blank" rel="noopener">1503／1534－1542／1586</a></p>
+      </div>
+      <h2 class="name">年札桑莫</h2>
+      <p class="punch">從「找到下一個轉世」，長成一套完整的傳承。</p>
+      <div class="chips"><span class="chip">建立佛學院</span><span class="chip">留下著作</span></div>
+      <p>到了第三世，這條傳承開始不只是「找到下一個轉世」。</p>
+      <p>她建立佛學院，也留下宗教著作與修行紀錄。從這一世開始，桑頂多吉帕姆慢慢發展成一套更完整的宗教傳承。</p>
+    </article>
+
+    <article class="card" id="gen-4">
+      <div class="who">
+        <span class="num">第四世</span>
+        <p class="dates"><a href="https://treasuryoflives.org/biographies/view/Fourth-Samding-Dorje-Pakmo-Orgyen-Tsomo/13214" target="_blank" rel="noopener">約1545生・卒年不詳</a></p>
+      </div>
+      <h2 class="name">鄔金措姆</h2>
+      <p class="punch">她的生平，到現在都還有一個謎。</p>
+      <div class="chips"><span class="chip">未解之謎</span></div>
+      <p>有資料說她十歲左右就過世，也有版本認為她活到五十多歲。</p>
+      <p>研究者甚至懷疑，第四世和第五世的部分故事，可能在後來被混在一起了。</p>
+    </article>
+
+    <article class="card" id="gen-5">
+      <div class="who">
+        <span class="num">第五世</span>
+        <p class="dates"><a href="https://treasuryoflives.org/biographies/view/biography/13213" target="_blank" rel="noopener">16世紀末</a></p>
+      </div>
+      <h2 class="name">耶喜措姆</h2>
+      <p class="punch">這條女性傳承，開始和重要人物接上線。</p>
+      <div class="chips"><span class="chip">寺院住持</span></div>
+      <p>她曾參與桑頂寺的建設，也曾擔任寺院住持。</p>
+      <p>資料還記載，她曾經見過當時還很年輕的第五世達賴喇嘛。到了這一世，這條女性傳承已經和西藏的重要宗教人物有更直接的連結。</p>
+    </article>
+
+    <article class="card" id="gen-6">
+      <div class="who">
+        <span class="num">第六世</span>
+        <p class="dates"><a href="https://treasuryoflives.org/biographies/view/Sixth-Samding-Dorje-Pakmo-Dechen-Trinle-Tsomo/13212" target="_blank" rel="noopener">1641－約1707</a></p>
+      </div>
+      <h2 class="name">德欽欽列措姆</h2>
+      <p class="punch">過世之後，寺裡為她立了一座銀塔。</p>
+      <div class="chips"><span class="chip">銀製舍利塔</span><span class="chip">完整訓練</span></div>
+      <p>她接受完整的佛學與密續訓練。</p>
+      <p>過世之後，桑頂寺還為她建立了一座銀製舍利塔。也可以看出，這個女活佛傳承當時已經有很高的宗教地位。</p>
+    </article>
+
+    <article class="card" id="gen-7">
+      <div class="who">
+        <span class="num">第七世</span>
+        <p class="dates"><a href="https://treasuryoflives.org/biographies/view/Seventh-Samding-Dorje-Pakmo-Chodron-Wangmo/13211" target="_blank" rel="noopener">1708－1753</a></p>
+      </div>
+      <h2 class="name">曲珍旺姆</h2>
+      <p class="punch">整座寺院裡的人，據說全部變成了豬。</p>
+      <div class="chips"><span class="chip">宗教傳說</span></div>
+      <p>她留下了整條傳承裡最神秘的故事之一。</p>
+      <p>據說準噶爾軍隊闖進桑頂寺時，看到整座寺院裡的人全部變成了豬。另一個版本則說，她化成一頭被火焰包圍的巨大母豬，最後讓軍隊退去。</p>
+      <p>這屬於宗教傳說，但很早就已經有文字記錄。</p>
+    </article>
+
+    <article class="card" id="gen-8">
+      <div class="who">
+        <span class="num">第八世</span>
+        <p class="dates"><a href="https://treasuryoflives.org/biographies/view/biography/13210" target="_blank" rel="noopener">1746／1753－1774／1802</a></p>
+      </div>
+      <h2 class="name">格桑曲登旺姆</h2>
+      <p class="punch">乾隆邀請她進宮。她到底去了沒？</p>
+      <div class="chips"><span class="chip">宮廷之邀</span><span class="chip">班禪姪女</span></div>
+      <p>她本身就是非常重要的宗教家族成員，也是第六世班禪喇嘛的姪女。</p>
+      <p>更特別的是，乾隆皇帝曾邀請她前往清朝宮廷。只是她最後到底有沒有真的去，現在沒有明確答案。</p>
+    </article>
+
+    <article class="card" id="gen-9">
+      <div class="who">
+        <span class="num">第九世</span>
+        <p class="dates"><a href="https://treasuryoflives.org/biographies/view/biography/10253" target="_blank" rel="noopener">1805－1843</a></p>
+      </div>
+      <h2 class="name">曲英德欽措姆</h2>
+      <p class="punch">她把大圓滿，正式帶進了桑頂寺。</p>
+      <div class="chips"><span class="chip">引入大圓滿</span><span class="chip">擴建寺院</span></div>
+      <p>她把原本不屬於桑頂寺核心系統的「大圓滿」修法，正式帶進寺院。</p>
+      <p>她也和當時重要的修行大師交流教法、共同寫作，還擴建了桑頂寺。到了她這一世，這條傳承已經開始吸收不同佛教傳統。</p>
+    </article>
+
+    <article class="card" id="gen-10">
+      <div class="who">
+        <span class="num">第十世</span>
+        <p class="dates"><a href="https://treasuryoflives.org/biographies/view/Tenth-Samding-Dorje-Pakmo-Ngawang-Kunzang-Dechen-Wangmo/13209" target="_blank" rel="noopener">1857－1897</a></p>
+      </div>
+      <h2 class="name">阿旺貢桑德欽旺姆</h2>
+      <p class="punch">留下的不是傳說，是旅行紀錄裡的一個人。</p>
+      <div class="chips"><span class="chip">真實的人</span><span class="chip">旅行紀錄</span></div>
+      <p>關於她留下來的資料其實不多。但有一位真的進入過西藏的學者記錄，她曾經替他治病。反而是這種很生活化的小紀錄，讓這位女活佛突然變得比較像一個真實的人。</p>
+      <p>1881年，一位前往拉薩的學者途中病得很重，被送進桑頂寺。第十世女活佛替他誦經、做替身儀式，甚至買下500條魚放生，希望替他消災延命。</p>
+      <p>這段不是傳說，而是當事人的旅行紀錄裡留下來的故事。</p>
+    </article>
+
+    <article class="card" id="gen-11">
+      <div class="who">
+        <span class="num">第十一世</span>
+        <p class="dates"><a href="https://treasuryoflives.org/biographies/view/biography/13208" target="_blank" rel="noopener">1896－1937</a></p>
+      </div>
+      <h2 class="name">土登曲英白姆</h2>
+      <p class="punch">傳了幾百年，第一次真正走進攝影時代。</p>
+      <div class="chips"><span class="chip">走進攝影時代</span><span class="chip">1920 年照片</span></div>
+      <p>她曾從第十三世達賴喇嘛受戒，也親自接受過他的教法與灌頂。1910年與1912年，第十三世達賴喇嘛兩度停留桑頂寺。</p>
+      <p>到了1920年，她又留下了真人照片，讓這條傳了幾百年的女活佛傳承第一次真正走進攝影時代。</p>
+      <div class="source-box">
+        <p>照片版權因素不直接放，有興趣可點出處看。原始照片仍受館藏著作權保護，想看她本人，可以前往劍橋大學考古與人類學博物館的館藏頁。</p>
+        <a href="https://collections.maa.cam.ac.uk/photographs/397103/#images" target="_blank" rel="noopener">查看第十一世真人照片</a>
+      </div>
+    </article>
+
+    <article class="card" id="gen-12">
+      <div class="who">
+        <span class="num">第十二世</span>
+        <p class="dates"><a href="https://treasuryoflives.org/biographies/view/biography/13207" target="_blank" rel="noopener">約1938生</a></p>
+      </div>
+      <h2 class="name">德欽曲吉卓瑪</h2>
+      <p class="punch">這條傳承，走進了我們熟悉的現代歷史。</p>
+      <div class="chips"><span class="chip">跨入現代</span></div>
+      <p>她大約6歲時，就被認定為第十二世女活佛。年輕時，她還曾被來到西藏的外國學者親眼記錄。</p>
+      <p>但她後來的人生，直接遇上了文化大革命，甚至留下遭批鬥的歷史照片。從六百年前的第一世，走到她這一世，這條女性活佛傳承已經真正跨進了我們熟悉的現代歷史。</p>
+      <figure class="fig">
+        <img src="img/samding-dorje-phagmo-cultural-revolution.jpg" width="420" height="417" alt="第十二世德欽曲吉卓瑪與父母在文化大革命期間遭批鬥的歷史照片">
+      </figure>
+      <p class="caption">第十二世的人生，直接撞上了文化大革命。這張照片留下了她與父母遭批鬥的歷史瞬間。攝影：程寬德（Tsering Dorjee／Cheng Kuande，1937－1991）。來源：<a href="https://commons.wikimedia.org/wiki/File:Samding_Dorje_Phagmo_and_her_parents_during_Cultural_Revolution.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，亦見於英文維基百科條目。標示為公有領域。</p>
+    </article>
+  </div>
+
+  <section class="closing">
+    <h2>每一世，都有她要走的緣。</h2>
+    <p>從傳說到照片，從寺院到現代歷史，一條傳承走了六百年。如果你也想看清這一世的自己，歡迎來聊聊你的情況。</p>
+  </section>
+
+  <section class="cta">
+    <p class="kicker">論緣堂</p>
+    <h2 class="punch" style="margin-top:0;text-align:center">找老師聊聊你的情況</h2>
+    <p>預約論緣堂專屬個人命理解析（邢老師・芷緹 一對一解析），加入官方 LINE 即可預約。</p>
+    <a class="btn-line big" href="https://lin.ee/YxzXyc0" target="_blank" rel="noopener" data-goatcounter-click="line-nvhuofo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/><path fill="#06c755" d="M7 9h1.3v3.4h2v1.1H7zm4 0h1.3v4.5H11zm2.2 0h1.2l1.8 2.6V9h1.3v4.5h-1.2l-1.8-2.6v2.6h-1.3zM19 10.1h-2v.6h2v1.1h-2v.6h2v1.1h-3.3V9H19z"/></svg>
+      <span>找老師聊聊你的情況</span>
+    </a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  © 論緣堂　命理諮詢<br>
+  年代資料：<a href="https://treasuryoflives.org/incarnation/Samding-Dorje-Pakmo" target="_blank" rel="noopener">The Treasury of Lives：Samding Dorje Pakmo</a>
+</footer>
+
+<a class="btn-line float-line" href="https://lin.ee/YxzXyc0" target="_blank" rel="noopener" data-goatcounter-click="line-nvhuofo">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/><path fill="#06c755" d="M7 9h1.3v3.4h2v1.1H7zm4 0h1.3v4.5H11zm2.2 0h1.2l1.8 2.6V9h1.3v4.5h-1.2l-1.8-2.6v2.6h-1.3zM19 10.1h-2v.6h2v1.1h-2v.6h2v1.1h-3.3V9H19z"/></svg>
+  <span>找老師聊聊</span>
+</a>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll(".rail a"));
+  var cards=[].slice.call(document.querySelectorAll(".card"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var id=e.target.id;
+        links.forEach(function(a){a.classList.toggle("is-active", a.getAttribute("href")==="#"+id)});
+      });
+    },{rootMargin:"-30% 0px -55% 0px",threshold:0.1});
+    cards.forEach(function(c){io.observe(c)});
+  }
+  var floatBtn=document.querySelector(".float-line");
+  var cta=document.querySelector(".cta");
+  function updateFloat(){
+    if(!floatBtn) return;
+    var hide=window.scrollY<280;
+    if(cta){
+      var r=cta.getBoundingClientRect();
+      if(r.top<window.innerHeight-24 && r.bottom>0) hide=true;
+    }
+    document.querySelectorAll(".fig").forEach(function(fig){
+      var r=fig.getBoundingClientRect();
+      var zoneTop=window.innerHeight-120, zoneLeft=window.innerWidth-180;
+      if(r.bottom>zoneTop && r.top<window.innerHeight && r.right>zoneLeft) hide=true;
+    });
+    floatBtn.classList.toggle("is-hidden", hide);
+  }
+  updateFloat();
+  window.addEventListener("scroll", updateFloat, {passive:true});
+  window.addEventListener("resize", updateFloat);
+})();
+</script>
+<script data-goatcounter="https://seekonnect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
