@@ -90,7 +90,7 @@ body{overflow-x:hidden}
 </main>
 <footer class="foot" id="book">
   <h3>加入官方Line</h3><h4>預約專屬個人解析</h4>
-  <a class="line" id="line" target="_blank" rel="noopener">✦ 論緣堂官方LINE</a>
+  <a class="line" id="line" target="_blank" rel="noopener" data-goatcounter-click="tishen-1204-line">✦ 論緣堂官方LINE</a>
   <div class="brand" id="brand2"></div>
 </footer>
 <div class="fab"><button aria-label="上" onclick="scrollTo({top:0})">↑</button><button aria-label="下" onclick="scrollTo({top:document.body.scrollHeight})">↓</button></div>
@@ -126,4 +126,6 @@ function pick(i,scroll){
 }
 document.querySelectorAll('.card').forEach(el=>{el.onclick=()=>pick(+el.dataset.i,true);el.onkeydown=e=>{if(e.key==='Enter')pick(+el.dataset.i,true)}});
 const m=location.hash.match(/^#card([1-4])$/);if(m)pick(+m[1]-1,false);
-</script></body></html>
+</script>
+<script data-goatcounter="https://seekonnect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
