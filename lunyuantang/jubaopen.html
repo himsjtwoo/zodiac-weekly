@@ -10,7 +10,9 @@
 <link rel="stylesheet" href="style.css?v=20261125b">
 <style>
 /* ---------- 聚寶盆頁專用 ---------- */
-.video-hero{background:var(--ink);display:flex;justify-content:center;padding:0}
+.video-hero{background:var(--ink);display:flex;justify-content:center;padding:0;position:relative}
+.video-hero .vbox{position:relative;display:flex;justify-content:center;width:100%}
+.sound-btn{position:absolute;left:12px;bottom:12px;z-index:5;border:0;border-radius:999px;padding:9px 14px;font-size:15px;font-weight:600;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 /* 直式影片：手機滿版寬；桌機限制高度，兩側留深色邊 */
 .video-hero video{display:block;width:100%;max-width:440px;aspect-ratio:9/16;object-fit:contain;background:var(--ink)}
 @media (min-width:760px){.video-hero video{width:auto;max-width:100%;height:min(72vh,680px)}}
@@ -51,9 +53,12 @@ main p:last-child{margin-bottom:0}
 
 <!-- ===== 主視覺：挖金影片 ===== -->
 <div class="video-hero">
-  <video autoplay muted loop playsinline preload="metadata" poster="img/jubaopen/poster.jpg" aria-label="挖金聚寶盆 挖金影片">
+  <div class="vbox">
+  <video id="digvid" autoplay muted loop playsinline preload="metadata" poster="img/jubaopen/poster.jpg" aria-label="挖金聚寶盆 挖金影片">
     <source src="img/jubaopen/digging.mp4" type="video/mp4">
   </video>
+  <button type="button" class="sound-btn" id="soundbtn" data-goatcounter-click="jubaopen-sound">🔊 開聲音</button>
+  </div>
 </div>
 
 <section class="hero topic-hero jb-hero">
@@ -107,8 +112,8 @@ main p:last-child{margin-bottom:0}
   <section class="bonus">
     <h2>本次活動限定加碼</h2>
     <ul class="bonus-list">
-      <li>108組限定金元寶</li>
-      <li>民國59年錢母換購活動</li>
+      <li>108組限定金元寶｜NT1,800／組（12 顆）</li>
+      <li>民國59年錢母換購活動｜NT100／枚</li>
     </ul>
     <p style="text-align:center">金元寶象徵財富豐盈，錢母則有以錢引錢、生生不息的吉祥寓意。</p>
     <p style="text-align:center;font-weight:700">限定加碼，數量有限。</p>
@@ -165,5 +170,9 @@ main p:last-child{margin-bottom:0}
 <!-- 浮動 LINE 按鈕（跟著畫面捲動） -->
 <a class="btn-line float-line" href="https://lin.ee/y6Pv4v8" target="_blank" rel="noopener" data-goatcounter-click="line-jubaopen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/><path fill="#06c755" d="M7 9h1.3v3.4h2v1.1H7zm4 0h1.3v4.5H11zm2.2 0h1.2l1.8 2.6V9h1.3v4.5h-1.2l-1.8-2.6v2.6h-1.3zM19 10.1h-2v.6h2v1.1h-2v.6h2v1.1h-3.3V9H19z"/></svg><span>找老師聊聊</span></a>
 <script data-goatcounter="https://seekonnect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){var v=document.getElementById('digvid'),b=document.getElementById('soundbtn');if(!v||!b)return;
+b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.volume=1;v.play();}b.textContent=v.muted?'🔊 開聲音':'🔇 關聲音';});})();
+</script>
 </body>
 </html>
