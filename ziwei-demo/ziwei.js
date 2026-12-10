@@ -91,6 +91,84 @@ $('birth-form').addEventListener('submit',function(e){
   render(a,{unknown:unknown,time:fTime.value,calType:cal(),leap:fLeap.checked});
 });
 
+
+// ===== 吊胃口段落（示範文字，待芷緹老師確認；依據公開基本知識，來源見回報）=====
+// 每顆主星：[第一句, 第二句, 第三句（講到一半就中斷）]
+var STAR_HOOK={
+'紫微':['你身上有種不太需要刻意表現的氣場，身邊的人常常不自覺把你當成能拿主意的那個。','你很重視自己的尊嚴，做事講究格局，不喜歡被隨便對待。','不過，你心裡其實最在意的是'],
+'天機':['你腦筋動得快，別人還在想的時候，你常常已經先看出好幾種可能。','你觀察力細，對氣氛和別人的情緒都很敏感，所以心裡常常想很多。','只是，你心裡真正放不下的是'],
+'太陽':['你熱情大方，看到需要幫忙的人，常常不太計較就伸出手。','你心裡有一份理想，很想把事情做得光明、做得有意義。','但你心裡其實很在意的是'],
+'武曲':['你做事乾脆，不愛拖泥帶水，遇到狀況通常先冷靜下來再處理。','你很務實，重視實際的成果，答應的事就會做到。','不過，你很少說出口、卻很在意的是'],
+'天同':['你個性溫和，相處起來讓人覺得放鬆，不太愛跟人起衝突。','你很樂天，重視生活的舒服自在，心裡希望事情可以簡單一點。','但你心裡其實偷偷在意的是'],
+'廉貞':['你有一股不輕易認輸的韌性，認定的事就會堅持下去。','你做事和感情都很認真，心裡的想法比表面看起來更多。','而你心裡最難放下的是'],
+'天府':['你穩重踏實，習慣把事情安排好，讓身邊的人覺得有你在就安心。','你重視安全感，對生活的基礎和資源特別會規劃。','不過，你心裡其實很在意的是'],
+'太陰':['你心思細膩，溫柔又內斂，很會照顧別人的感受。','你有浪漫的一面，喜歡安靜、乾淨、有質感的生活。','只是，你很少對人說的心事是'],
+'貪狼':['你好奇心旺盛，什麼都想試試看，朋友圈也很容易越來越廣。','你多才多藝，很會跟人互動，想要的東西也不少。','但你心裡其實最想要的是'],
+'巨門':['你愛思考，凡事都想問個為什麼，說起話來也很有條理。','你不輕易相信，會先觀察、分析，再決定要不要認同。','而你心裡一直很在意的是'],
+'天相':['你正直，有一種想把事情弄公平的使命感，看到不合理的事會想站出來。','你很會協調、輔助別人，也很有品味、懂得享受。','不過，你心裡其實很在意的是'],
+'天梁':['你穩重又有原則，常常是朋友遇到事情時第一個想到的人。','你關心身邊的人，對自己也要求自律。','但你心裡其實一直放不下的是'],
+'七殺':['你果決有魄力，決定了就往前走，不喜歡依賴別人。','你其實很重感情、講義氣，對在乎的人特別有擔當。','只是，你心裡最不願意讓人看見的是'],
+'破軍':['你不太喜歡一成不變，遇到卡住的狀況，會想乾脆換個方式重來。','你敢衝、敢改變，身邊的人常覺得你很有行動力。','而你心裡真正在意的是']
+};
+var BODY_WHY={'命宮':'','夫妻':'感情與伴侶','財帛':'賺錢與理財','遷移':'外出與外在環境','官祿':'事業與工作','福德':'心境與享受'};
+var LINE_URL='https://lin.ee/y6Pv4v8';
+function guideOf(name){for(var i=0;i<PALACE_GUIDE.length;i++){if(PALACE_GUIDE[i][0]===name)return PALACE_GUIDE[i][1];}return '';}
+function starNames(p){return p.majorStars.map(function(s){return s.name;});}
+var BLUR='○○○○○○○○○○○○○○○○';
+function lockedBlock(label){
+  return '<a class="locked" href="'+LINE_URL+'" target="_blank" rel="noopener"><span class="lock-lines" aria-hidden="true"><i></i><i></i><i class="s"></i></span>'+
+    '<span class="lock-msg">🔒 '+label+'</span><span class="btn-hook">找老師看這一段</span></a>';
+}
+function renderHooks(a){
+  var ming=a.palaces.filter(function(p){return p.name==='命宮';})[0];
+  var tag='<span class="tag-demo">示範文字，待芷緹老師確認</span>';
+  var out='';
+  // 1 說中你
+  var names=starNames(ming),note='',primary=null;
+  if(names.length){primary=names[0];if(names.length>1)note='你的命宮不只一顆主星（'+names.join('、')+'），這裡先用「'+primary+'」說，兩顆星湊在一起的味道，老師會一起看。';}
+  else{
+    var opp=a.palace('遷移'),on=opp?starNames(opp):[];
+    if(on.length){primary=on[0];note='你的命宮沒有主星（空宮），先參考對宮（遷移宮）的「'+primary+'」來說。空宮怎麼看，老師會再補充。';}
+    else{note='你的命宮和對宮都沒有主星，要看周圍的星才看得準。';}
+  }
+  var h1='<article class="hook h1" data-hook="personality"><div class="hook-top"><b class="q">②</b><span class="hook-badge">說中你</span>'+tag+'</div><h3>先看看，有沒有說中你</h3>';
+  if(primary&&STAR_HOOK[primary]){
+    var t=STAR_HOOK[primary];
+    h1+='<p class="h-text">'+esc(t[0])+esc(t[1])+'</p><p class="h-text cut">'+esc(t[2])+'<span class="blur-inline" aria-hidden="true">'+BLUR+'</span></p>';
+  }else{h1+='<p class="h-text">這一段要看整張盤才說得準。</p>';}
+  if(note)h1+='<p class="h-note">'+esc(note)+'</p>';
+  h1+=lockedBlock('後面，老師看完整張盤才說得準')+'</article>';
+  out+=h1;
+  // 2 身宮
+  var bp=a.palaces.filter(function(p){return p.isBodyPalace;})[0];
+  var h2='<article class="hook h2" data-hook="body"><div class="hook-top"><span class="hook-badge">後半生</span>'+tag+'</div>';
+  if(bp&&bp.name==='命宮'){
+    h2+='<h3>你的命身同宮</h3><p class="h-text">你的先天個性和後半生想走的方向，是指向同一邊的，想要的和做的，比較不容易互相拉扯。</p>';
+  }else if(bp){
+    h2+='<h3>你後半生的重心，會慢慢移到「'+esc(bp.name)+'宮」</h3><p class="h-text">也就是「'+esc(guideOf(bp.name))+'」這一塊，會越來越成為你心力投注的地方。</p>';
+  }
+  h2+=lockedBlock('為什麼會這樣、會怎麼影響你的選擇')+'</article>';
+  out+=h2;
+  // 3 2027 流年
+  var hz=a.horoscope('2027-6-15'),fp=a.palaces[hz.yearly.index];
+  var fs=starNames(fp);
+  var h3='<article class="hook h3" data-hook="2027"><div class="hook-top"><span class="hook-badge">明年</span>'+tag+'</div><h3>2027，你的流年走到「'+esc(fp.name)+'宮」</h3>'+
+    '<p class="h-text">明年你的注意力，會被帶到「'+esc(guideOf(fp.name))+'」這一塊。'+(fs.length?'那一宮坐著「'+esc(fs.join('、'))+'」。':'')+'</p>'+
+    lockedBlock('這一年適合做什麼、要留意什麼')+'</article>';
+  out+=h3;
+  // 4 被點名
+  var jiName=hz.yearly.mutagen[3],jp=jiName?a.star(jiName).palace():null;
+  var h4='<article class="hook h4" data-hook="flagged"><div class="hook-top"><span class="hook-badge">被點名</span>'+tag+'</div><h3>你的盤上有一宮，明年被點名了</h3>';
+  if(jp){h4+='<p class="h-big">「'+esc(jp.name)+'宮」</p><p class="h-text">（'+esc(guideOf(jp.name))+'）明年需要特別留意。不是要嚇你，是提早知道，就能提早準備。</p>';}
+  h4+=lockedBlock('是什麼原因、怎麼提早準備')+'</article>';
+  out+=h4;
+  $('r-hooks-list').innerHTML=out;
+  return {primary:primary,ming:names,body:bp&&bp.name,flow:fp.name+(fs.length?'/'+fs.join('、'):''),flagged:jp&&jp.name};
+}
+document.addEventListener('click',function(e){
+  var t=e.target;while(t&&t!==document){if(t.getAttribute&&t.getAttribute('data-hook')){gc('ziwei-hook-'+t.getAttribute('data-hook'));return;}t=t.parentNode;}
+});
+
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
 function render(a,ctx){
@@ -99,13 +177,13 @@ function render(a,ctx){
   $('r-unknown').hidden=!ctx.unknown;
   var show=function(id,on){$(id).hidden=!on;};
   if(ctx.unknown){
-    show('r-chart-wrap',false);show('r-palaces',false);show('r-lock',false);
+    show('r-chart-wrap',false);show('r-palaces',false);show('r-lock',false);show('r-hooks',false);
     $('r-meta').textContent='先看到這裡';
     $('r-title').innerHTML='時辰還不確定，<br>命盤先不排';
     $('r-soul').innerHTML='';$('r-soul').hidden=true;
     $('r-unknown-lunar').textContent='你的農曆生日是：'+a.lunarDate+'（生肖屬'+a.zodiac+'）。';
   }else{
-    show('r-chart-wrap',true);show('r-palaces',true);show('r-lock',true);$('r-soul').hidden=false;
+    show('r-chart-wrap',true);show('r-palaces',true);show('r-lock',true);show('r-hooks',true);$('r-soul').hidden=false;
     renderChart(a,ctx);
   }
   window.scrollTo(0,0);
@@ -117,15 +195,9 @@ function renderChart(a,ctx){
   var names=ming.majorStars.map(function(s){return s.name;});
   $('r-meta').textContent=(ctx.calType==='lunar'?'農曆 ':'國曆 ')+(ctx.calType==='lunar'?a.lunarDate:a.solarDate)+'　'+a.time+'　'+(a.gender||'');
   $('r-title').innerHTML=names.length?'你的命宮主星是<br><em>'+esc(names.join('、'))+'</em>':'你的命宮<br><em>沒有主星（空宮）</em>';
-  var body='';
-  body+='<div class="qrow"><b class="q">②</b>十四主星命宮簡述<span class="tag-demo">示範文字，待芷緹老師確認</span></div>';
-  if(names.length){
-    names.forEach(function(n){body+='<p class="star-line"><b>'+esc(n)+'</b>：（這裡放芷緹老師寫的 2–3 句白話，說明這顆星在命宮代表什麼。目前只是排版示範，不是定案內容。）</p>';});
-  }else{
-    body+='<p class="star-line">命宮沒有主星時，要怎麼跟客人說明、有沒有要看對宮，由芷緹老師決定。（排版示範）</p>';
-  }
-  body+='<p style="font-size:14px;color:var(--ink-soft);margin:6px 0 0">你的命宮落在「'+esc(ming.heavenlyStem+ming.earthlyBranch)+'」宮。五行局：'+esc(a.fiveElementsClass)+'。</p>';
+  var body='<p style="font-size:15px;color:var(--ink-soft);margin:0">你的命宮落在「'+esc(ming.heavenlyStem+ming.earthlyBranch)+'」宮，五行局是「'+esc(a.fiveElementsClass)+'」。往下看，有幾件事先跟你說。</p>';
   $('r-soul').innerHTML=body;
+  window.__hooks=renderHooks(a);
 
   // 命盤格
   var grid=$('chart');grid.innerHTML='';
