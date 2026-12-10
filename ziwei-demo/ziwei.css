@@ -133,3 +133,22 @@ select{width:100%;font:inherit;font-size:16px;padding:11px 8px;border:1px solid 
 .pal-pop p{margin:4px 0;font-size:16px;line-height:1.7}
 .pal-pop .pp-more{font-size:13px;color:var(--ink-soft)}
 .share-note.dark{color:var(--ink-soft);text-align:center;margin:6px 0 10px}
+
+/* ===== v3：說中你三段、服務連動 ===== */
+.h-lead{margin:0 0 12px;font-size:15px;line-height:1.8;color:var(--ink-soft);border-left:3px solid var(--gold);padding-left:10px}
+.h-part{margin:0 0 12px}
+.h-part h4{font-family:var(--serif);font-weight:900;font-size:17px;color:var(--brick);margin:0 0 4px;line-height:1.5}
+.h-part .h-text{margin:0}
+.svc-inline{margin-top:10px}
+.svc-link{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:15.5px;padding:10px 12px;border-radius:999px;border:1.5px solid var(--brick);color:var(--brick);background:rgba(255,255,255,.55)}
+.svc-ask{margin:12px 0 6px;text-align:center;font-weight:700;font-size:16px}
+.hook.h4 .svc-ask{color:#f1c76b}
+.hook.h4 .svc-link{border-color:var(--gold);color:#f4ecd8;background:rgba(244,236,216,.08)}
+.svc-more{margin:26px 0 6px}
+.svc-more h2{margin-bottom:6px}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc-card{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;background:var(--paper-2);border:1px solid rgba(184,149,90,.55);border-radius:8px;padding:12px 12px 10px;min-width:0}
+.svc-card b{font-family:var(--serif);color:var(--brick);font-size:17px}
+.svc-card span{font-size:14px;line-height:1.6;color:var(--ink-soft)}
+.svc-card em{font-style:normal;font-size:13px;font-weight:700;color:var(--brick);margin-top:auto}
+@media (max-width:359px){.svc-grid{grid-template-columns:1fr}}
