@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>【示範版】排出你的紫微命盤｜論緣堂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lunyuantang/style.css?v=20261125b">
+<link rel="stylesheet" href="ziwei.css?v=1">
+</head>
+<body class="zw">
+
+<div class="demo-bar">示範版・給內部看流程用，內容還沒有老師確認，不對外</div>
+
+<header class="site-header">
+  <a class="brand" href="../lunyuantang/index.html" aria-label="論緣堂">
+    <img class="logo-img" src="../lunyuantang/assets/logo.webp" alt="論緣堂" onerror="this.parentNode.classList.add('no-img');this.remove()">
+    <span class="logo-text">論緣堂<span class="seal">緣</span></span>
+  </a>
+</header>
+
+<details class="legend" id="legend">
+  <summary>① ② ③ ④ ⑤ ⑥ 是在問老師什麼？點開看</summary>
+  <ol>
+    <li><b class="q">①</b><span><b>排盤規則</b>：閏月怎麼算、晚子時算當天還是隔天、年界、真太陽時、四化版本。標在「生日表單下方」和「命盤圖下方」。</span></li>
+    <li><b class="q">②</b><span><b>十四主星的命宮簡述</b>：每顆星 2–3 句白話。標在結果頁最上面「你的命宮主星是…」那一塊。</span></li>
+    <li><b class="q">③</b><span><b>免費和加 LINE 的界線</b>：哪些免費給、哪些要加 LINE。標在「十二宮圖解」之後、模糊鎖住的那一區（流年、四化、三方四正先鎖起來）。</span></li>
+    <li><b class="q">④</b><span><b>不知道時辰怎麼辦</b>：標在時辰欄下面，選「不確定」之後的畫面也有。</span></li>
+    <li><b class="q">⑤</b><span><b>加 LINE 之後老師怎麼接話</b>：標在最下面的 LINE 按鈕旁。</span></li>
+    <li><b class="q">⑥</b><span><b>老師平常用哪套排盤軟體</b>：我們拿它來逐項比對、確認排得對。標在頁尾。</span></li>
+  </ol>
+</details>
+
+<!-- ============ 畫面 1：輸入生日 ============ -->
+<main id="screen-form">
+  <section class="hero-mini">
+    <p class="eyebrow">紫微斗數</p>
+    <h1>排出你自己的命盤</h1>
+    <p class="lead">不用懂命理。輸入生日，先看看你的命盤長什麼樣子，裡面有哪些東西。</p>
+  </section>
+
+  <form id="birth-form" class="panel" autocomplete="off" novalidate>
+    <div class="field">
+      <span class="lbl">生日用哪一種？</span>
+      <div class="seg">
+        <label><input type="radio" name="cal" value="solar" checked><span>國曆</span></label>
+        <label><input type="radio" name="cal" value="lunar"><span>農曆</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="lbl">出生年月日 <small style="font-weight:400;color:var(--ink-soft)">（國曆是身分證上的那個）</small></span>
+      <div class="row3">
+        <select id="f-year" aria-label="年" required></select>
+        <select id="f-month" aria-label="月" required></select>
+        <select id="f-day" aria-label="日" required></select>
+      </div>
+      <label class="leap" id="leap-wrap" hidden><input type="checkbox" id="f-leap"> 這是閏月出生</label>
+    </div>
+
+    <div class="field">
+      <span class="lbl">出生時辰</span>
+      <select id="f-time" aria-label="時辰" required></select>
+      <p class="hint" id="time-hint"><b class="q">④</b> 不確定時辰也可以先排，只是命宮要確定時辰才看得到。<span class="tag-demo">示範文字，待芷緹老師確認</span></p>
+    </div>
+
+    <div class="field">
+      <span class="lbl">性別</span>
+      <div class="seg">
+        <label><input type="radio" name="gender" value="女"><span>女</span></label>
+        <label><input type="radio" name="gender" value="男"><span>男</span></label>
+      </div>
+    </div>
+
+    <p class="err" id="form-err" role="alert" hidden></p>
+    <button class="btn-main" type="submit">排出我的命盤</button>
+    <button class="btn-ghost" type="button" id="btn-sample">先用範例生日看看</button>
+    <p class="privacy">你的生日只在你自己的手機裡計算，這個示範版不會傳送也不會儲存。</p>
+  </form>
+
+  <aside class="pending-box" id="settings-form">
+    <p class="pending-title"><b class="q">①</b> 排盤設定：待老師定案</p>
+    <ul>
+      <li>目前先用排盤程式（iztro 2.6.5）的預設值</li>
+      <li><b>晚子時（23:00–23:59）</b>：預設把這一天算成「隔天」的盤</li>
+      <li><b>閏月</b>：預設以農曆十五日為界，十五日（含）之前算當月、之後算下個月</li>
+      <li><b>年界</b>：預設以農曆正月初一換年（不是立春）</li>
+      <li><b>真太陽時、夏令時間</b>：這個版本沒有處理</li>
+      <li><b>四化</b>：用程式預設的四化表</li>
+    </ul>
+  </aside>
+</main>
+
+<!-- ============ 畫面 2：結果 ============ -->
+<main id="screen-result" hidden>
+  <section class="result-head" id="result-head">
+    <p class="eyebrow" id="r-meta"></p>
+    <h1 id="r-title"></h1>
+    <div class="soul-card" id="r-soul"></div>
+  </section>
+
+  <section id="r-chart-wrap">
+    <h2>你的十二宮命盤</h2>
+    <div class="chart" id="chart" role="img" aria-label="紫微斗數十二宮命盤"></div>
+    <p class="chart-note">框紅色的是命宮；「身」是身宮。紫色小字是大限的起訖歲數。</p>
+    <aside class="pending-box" id="settings-result">
+      <p class="pending-title"><b class="q">①</b> 這張盤用的設定：待老師定案</p>
+      <p id="r-settings"></p>
+    </aside>
+  </section>
+
+  <section id="r-palaces">
+    <h2>十二宮，各管你人生的哪一塊？</h2>
+    <p class="sub">命盤上的 12 格叫「宮」，每一宮對應生活中的一個面向。<span class="tag-demo">示範文字，待芷緹老師確認</span></p>
+    <div class="palace-guide" id="palace-guide"></div>
+  </section>
+
+  <section id="r-lock">
+    <div class="free-line"><b class="q">③</b> 免費先看到這裡　<span class="tag-demo">界線待芷緹老師決定</span></div>
+    <h2>接下來，要把整張盤合起來看</h2>
+    <p class="sub">下面三樣，要看盤上的星怎麼彼此牽動才準，沒辦法用一小段話說完。<br><small>（示範：盤上先不標生年四化，也算在這條界線後面。）</small></p>
+    <div class="locks">
+      <div class="lock-card"><div class="lock-blur" aria-hidden="true"><h3>流年</h3><p>今年的重點落在哪一宮、哪些事會被帶動</p><i></i><i></i><i class="s"></i></div><span class="lock-ico">🔒</span></div>
+      <div class="lock-card"><div class="lock-blur" aria-hidden="true"><h3>四化</h3><p>祿、權、科、忌，落在你盤上的哪裡</p><i></i><i></i><i class="s"></i></div><span class="lock-ico">🔒</span></div>
+      <div class="lock-card"><div class="lock-blur" aria-hidden="true"><h3>三方四正</h3><p>命宮要和哪幾宮一起看才完整</p><i></i><i></i><i class="s"></i></div><span class="lock-ico">🔒</span></div>
+    </div>
+  </section>
+
+  <section id="r-unknown" hidden>
+    <h2><b class="q">④</b>時辰不確定的人</h2>
+    <div class="panel">
+      <p id="r-unknown-lunar"></p>
+      <p>命宮和十二宮要先知道出生時辰才排得出來，所以這裡先不給盤，也不用猜。</p>
+      <p class="hint"><span class="tag-demo">示範文字，待芷緹老師確認</span> 這裡該怎麼接：請他回家問長輩、或找出生證明？還是直接加 LINE 由老師幫忙推時辰？要老師決定。</p>
+    </div>
+  </section>
+  <button class="btn-ghost" type="button" id="btn-again">換一個生日再排一次</button>
+</main>
+
+<section class="line-cta" id="line">
+  <h2>找老師聊聊你的命盤</h2>
+  <p class="cta-sub">把你的盤傳給老師，讓老師依照你的狀況跟你說</p>
+  <a class="btn-line big" id="btn-line" href="https://lin.ee/y6Pv4v8" target="_blank" rel="noopener" data-goatcounter-click="ziwei-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/><path fill="#06c755" d="M7 9h1.3v3.4h2v1.1H7zm4 0h1.3v4.5H11zm2.2 0h1.2l1.8 2.6V9h1.3v4.5h-1.2l-1.8-2.6v2.6h-1.3zM19 10.1h-2v.6h2v1.1h-2v.6h2v1.1h-3.3V9H19z"/></svg><span>找老師聊聊你的命盤</span></a>
+  <div class="after-line"><b class="q">⑤</b> 加 LINE 之後，老師怎麼接話、先問什麼？<span class="tag-demo">待芷緹老師確認</span></div>
+  <button class="share" type="button" id="btn-share">把這個網站分享給朋友</button>
+  <p class="share-note" id="share-note"></p>
+</section>
+
+<footer class="site-footer zw-foot">
+  <p><b class="q">⑥</b> 老師平常用哪一套排盤軟體？我們會拿它和這個網站排出來的結果逐項比對，全部一樣才會正式上線。<span class="tag-demo">待芷緹老師提供</span></p>
+  <p>這是示範版，命理文字都不是定案。排盤程式：iztro（MIT 授權）。</p>
+</footer>
+
+<script src="iztro-2.6.5.min.js"></script>
+<script src="ziwei.js?v=1"></script>
+<script data-goatcounter="https://seekonnect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
