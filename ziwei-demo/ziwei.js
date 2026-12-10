@@ -1,4 +1,7 @@
 (function(){
+  /* 排盤設定：以學會系統(app.dreamkinin.com)為準的比對結果。示範設定，待芷緹老師確認。 */
+  var CHART_CFG={dayDivide:'forward',yearDivide:'normal',horoscopeDivide:'normal',mutagens:{'庚':['太陽','武曲','天同','天相']}};
+  function bodyStar(a){return (/午/.test((a.chineseDate||'').split(' ')[0]||'')&&a.body==='火星')?'鈴星':a.body;}
 'use strict';
 var BR='子丑寅卯辰巳午未申酉戌亥';
 var TIMES=[['0','早子時　00:00–00:59'],['1','丑時　01:00–02:59'],['2','寅時　03:00–04:59'],['3','卯時　05:00–06:59'],['4','辰時　07:00–08:59'],['5','巳時　09:00–10:59'],['6','午時　11:00–12:59'],['7','未時　13:00–14:59'],['8','申時　15:00–16:59'],['9','酉時　17:00–18:59'],['10','戌時　19:00–20:59'],['11','亥時　21:00–22:59'],['12','晚子時　23:00–23:59']];
@@ -81,8 +84,9 @@ $('birth-form').addEventListener('submit',function(e){
   var ti=unknown?6:parseInt(fTime.value,10);
   var a;
   try{
-    if(cal()==='solar'){a=iztro.astro.bySolar(dateStr,ti,g.value,true,'zh-TW');}
-    else{a=iztro.astro.byLunar(dateStr,ti,g.value,fLeap.checked,true,'zh-TW');}
+    var opt={type:cal(),dateStr:dateStr,timeIndex:ti,gender:g.value,fixLeap:true,language:'zh-TW',config:CHART_CFG};
+    if(cal()==='lunar'){opt.isLeapMonth=!!fLeap.checked;}
+    a=iztro.astro.withOptions(opt);
   }catch(ex){
     return showErr(cal()==='lunar'?'這個農曆日期不存在（例如那個月沒有三十日，或那年沒有這個閏月），請再確認一下。':'這個日期不存在，請再確認一下。');
   }
@@ -274,7 +278,7 @@ function renderChart(a,ctx){
   });
   var ce=document.createElement('div');ce.className='center';
   var bodyP=a.palaces.filter(function(p){return p.isBodyPalace;})[0];
-  ce.innerHTML='<b>你的命盤</b><span>'+esc(a.chineseDate)+'</span><span>農曆 '+esc(a.lunarDate)+'</span><span>'+esc(a.fiveElementsClass)+'・生肖'+esc(a.zodiac)+'</span><span>命主 '+esc(a.soul)+'・身主 '+esc(a.body)+'</span><span>身宮在「'+esc(bodyP?bodyP.name:'')+'」</span>';
+  ce.innerHTML='<b>你的命盤</b><span>'+esc(a.chineseDate)+'</span><span>農曆 '+esc(a.lunarDate)+'</span><span>'+esc(a.fiveElementsClass)+'・生肖'+esc(a.zodiac)+'</span><span>命主 '+esc(a.soul)+'・身主 '+esc(bodyStar(a))+'</span><span>身宮在「'+esc(bodyP?bodyP.name:'')+'」</span>';
   grid.appendChild(ce);
 
   // 設定說明
