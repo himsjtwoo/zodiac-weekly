@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../lunyuantang/style.css?v=20261125b">
-<link rel="stylesheet" href="ziwei.css?v=2">
+<link rel="stylesheet" href="ziwei.css?v=3">
+<script>(function(){var s=location.search;if(s&&/[?&](y|m|d|h|g)=/.test(s)){try{history.replaceState(null,"",location.pathname+"#"+s.slice(1));}catch(e){}}})();</script>
 </head>
 <body class="zw">
 
@@ -78,7 +79,7 @@
     <p class="err" id="form-err" role="alert" hidden></p>
     <button class="btn-main" type="submit">排出我的命盤</button>
     <button class="btn-ghost" type="button" id="btn-sample">先用範例生日看看</button>
-    <p class="privacy">你的生日只在你自己的手機裡計算，這個示範版不會傳送也不會儲存。</p>
+    <p class="privacy">你的生日只在你自己的手機裡計算，不會傳到我們的伺服器。排好之後，這張盤會記在網址裡：收藏起來，下次打開就看得到；但把網址傳給別人，對方也會看到這張盤。</p>
   </form>
 
   <aside class="pending-box" id="settings-form">
@@ -109,8 +110,9 @@
 
   <section id="r-chart-wrap">
     <h2>你的十二宮命盤</h2>
-    <div class="chart" id="chart" role="img" aria-label="紫微斗數十二宮命盤"></div>
-    <p class="chart-note">框紅色的是命宮；「身」是身宮。紫色小字是大限的起訖歲數。</p>
+    <p class="trust">✓ 這張盤使用經驗證的排盤規則，並由論緣堂芷緹老師審定。<span class="tag-demo">示範文字，待確認</span></p>
+    <div class="chart" id="chart" role="group" aria-label="紫微斗數十二宮命盤"></div>
+    <p class="chart-note">框紅色的是命宮；「身」是身宮。紫色小字是大限的起訖歲數。<b>點一下宮名</b>，會告訴你這一宮在看什麼。</p>
     <aside class="pending-box" id="settings-result">
       <p class="pending-title"><b class="q">①</b> 這張盤用的設定：待老師定案</p>
       <p id="r-settings"></p>
@@ -142,6 +144,8 @@
       <p class="hint"><span class="tag-demo">示範文字，待芷緹老師確認</span> 這裡該怎麼接：請他回家問長輩、或找出生證明？還是直接加 LINE 由老師幫忙推時辰？要老師決定。</p>
     </div>
   </section>
+  <button class="btn-ghost" type="button" id="btn-copylink">複製這張盤的連結（收藏起來，下次還在）</button>
+  <p class="share-note dark" id="copylink-note"></p>
   <button class="btn-ghost" type="button" id="btn-again">換一個生日再排一次</button>
 </main>
 
@@ -159,8 +163,15 @@
   <p>這是示範版，命理文字都不是定案。排盤程式：iztro（MIT 授權）。</p>
 </footer>
 
+<div id="pal-pop" class="pal-pop" hidden role="dialog" aria-live="polite">
+  <div class="pp-head"><b id="pp-name"></b><button type="button" id="pp-close" aria-label="關閉">✕</button></div>
+  <p id="pp-text"></p>
+  <p class="pp-more">之後這裡會連到「<span id="pp-more-name"></span>」的科普頁（還沒建立）</p>
+  <span class="tag-demo">示範文字，待芷緹老師確認</span>
+</div>
+
 <script src="iztro-2.6.5.min.js"></script>
-<script src="ziwei.js?v=2"></script>
+<script src="ziwei.js?v=3"></script>
 <script data-goatcounter="https://seekonnect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

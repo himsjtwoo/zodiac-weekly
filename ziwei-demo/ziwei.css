@@ -120,3 +120,16 @@ select{width:100%;font:inherit;font-size:16px;padding:11px 8px;border:1px solid 
 .hook.h4 .lock-msg{color:#f1c76b}
 .hook.h4 .btn-hook{background:#b8955a;color:#1f1b16;box-shadow:0 2px 0 #7a5f33}
 @media (min-width:760px){.hooks-list-grid{display:block}}
+
+/* ===== 可信度、宮名可點、連結 ===== */
+.trust{margin:-6px 0 12px;font-size:14px;color:var(--pine);font-weight:700;line-height:1.7}
+.pn-btn{all:unset;cursor:pointer;font-weight:900;color:var(--brick);font-size:12px;border-bottom:1px dotted var(--brick);line-height:1.35}
+.pn-btn:focus-visible{outline:2px solid var(--ochre);outline-offset:1px}
+.cell.sel{background:#fff1b8!important}
+.pal-pop{position:fixed;left:10px;right:10px;bottom:10px;z-index:80;max-width:520px;margin:0 auto;background:#fffdf3;border:2px solid var(--brick);border-radius:10px;padding:12px 14px 12px;box-shadow:0 8px 24px rgba(31,27,22,.35)}
+.pal-pop[hidden]{display:none}
+.pp-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-size:19px;color:var(--brick)}
+.pp-head button{all:unset;cursor:pointer;padding:4px 8px;font-size:18px;color:var(--ink-soft)}
+.pal-pop p{margin:4px 0;font-size:16px;line-height:1.7}
+.pal-pop .pp-more{font-size:13px;color:var(--ink-soft)}
+.share-note.dark{color:var(--ink-soft);text-align:center;margin:6px 0 10px}

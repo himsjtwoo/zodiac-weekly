@@ -86,10 +86,68 @@ $('birth-form').addEventListener('submit',function(e){
   }catch(ex){
     return showErr(cal()==='lunar'?'這個農曆日期不存在（例如那個月沒有三十日，或那年沒有這個閏月），請再確認一下。':'這個日期不存在，請再確認一下。');
   }
-  gc('ziwei-birth-submit');
-  if(unknown)gc('ziwei-time-unknown');
+  if(!restoring){gc('ziwei-birth-submit');if(unknown)gc('ziwei-time-unknown');}
+  writeHash({cal:cal(),y:fYear.value,m:fMonth.value,d:fDay.value,leap:(cal()==='lunar'&&fLeap.checked)?'1':'',h:unknown?'u':fTime.value,g:g.value==='男'?'m':'f'});
   render(a,{unknown:unknown,time:fTime.value,calType:cal(),leap:fLeap.checked});
 });
+
+// ===== 網址參數：把這張盤記在網址的 # 後面，重開、收藏、傳給自己都看得到同一張盤 =====
+// 對外連結可用 ?y=1990&m=5&d=20&h=6&g=f&cal=solar（頁面一載入會自動改成 # 形式，生日不會被送到任何伺服器）
+var restoring=false;
+function writeHash(o){
+  var q=[];for(var k in o){if(o[k]!=='')q.push(k+'='+encodeURIComponent(o[k]));}
+  try{history.replaceState(null,'',location.pathname+'#'+q.join('&'));}catch(e){}
+}
+function clearHash(){try{history.replaceState(null,'',location.pathname);}catch(e){}}
+function readParams(){
+  var raw=(location.hash||'').replace(/^#/,'')||(location.search||'').replace(/^\?/,'');
+  if(!raw)return null;
+  var p={};raw.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0){try{p[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));}catch(e){}}});
+  return p;
+}
+function restoreFromUrl(){
+  var p=readParams();if(!p||!p.y||!p.m||!p.d||p.h===undefined||!p.g)return;
+  var calv=p.cal==='lunar'?'lunar':'solar';
+  var y=parseInt(p.y,10),m=parseInt(p.m,10),d=parseInt(p.d,10);
+  if(!(y>=1920&&y<=2026&&m>=1&&m<=12&&d>=1&&d<=31))return;
+  var hv=p.h==='u'||p.h==='unknown'?'unknown':String(parseInt(p.h,10));
+  if(hv!=='unknown'&&!(parseInt(hv,10)>=0&&parseInt(hv,10)<=12))return;
+  var gv=(p.g==='m'||p.g==='男')?'男':((p.g==='f'||p.g==='女')?'女':'');
+  if(!gv)return;
+  document.querySelector('input[name=cal][value='+calv+']').checked=true;onCalChange();
+  fYear.value=String(y);fMonth.value=String(m);buildDay();fDay.value=String(d);
+  fTime.value=hv;
+  if(calv==='lunar')fLeap.checked=(p.leap==='1');
+  document.querySelector('input[name=gender][value='+gv+']').checked=true;
+  restoring=true;
+  $('birth-form').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+  restoring=false;
+}
+
+$('btn-copylink').addEventListener('click',function(){
+  var note=$('copylink-note'),url=location.href;
+  function ok(){note.textContent='已複製。這個網址裡有你的生日，只傳給你信任的人；收藏起來，下次打開就看得到這張盤。';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,function(){note.textContent=url;});}
+  else{note.textContent=url;}
+});
+
+// ===== 點宮名，跳出一句該宮白話（佔位；未來科普頁的入口雛形）=====
+function palaceSentence(name){return '「'+name+'宮」看的是：'+guideOf(name)+'。';}
+var popFor=null;
+function closePop(){$('pal-pop').hidden=true;popFor=null;[].forEach.call(document.querySelectorAll('.cell.sel'),function(c){c.classList.remove('sel');});}
+function openPop(name,cell){
+  if(popFor===name){closePop();return;}
+  closePop();popFor=name;cell.classList.add('sel');
+  $('pp-name').textContent=name+'宮';
+  $('pp-text').textContent=palaceSentence(name);
+  $('pp-more-name').textContent=name+'宮';
+  $('pal-pop').hidden=false;
+}
+$('pp-close').addEventListener('click',closePop);
+$('chart').addEventListener('click',function(e){
+  var t=e.target;while(t&&t!==this){if(t.getAttribute&&t.getAttribute('data-pal')){openPop(t.getAttribute('data-pal'),t.parentNode);return;}t=t.parentNode;}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 
 
 // ===== 吊胃口段落（示範文字，待芷緹老師確認；依據公開基本知識，來源見回報）=====
@@ -208,7 +266,7 @@ function renderChart(a,ctx){
     c.style.gridRow=pos[0];c.style.gridColumn=pos[1];
     var stars=p.majorStars.map(function(s){return '<span>'+esc(s.name)+'</span>';}).join('');
     var dec=p.decadal&&p.decadal.range?p.decadal.range[0]+'–'+p.decadal.range[1]:'';
-    c.innerHTML='<span class="pn">'+esc(p.name)+'</span><span class="gz">'+esc(p.heavenlyStem+p.earthlyBranch)+'</span>'+
+    c.innerHTML='<button type="button" class="pn pn-btn" data-pal="'+esc(p.name)+'" aria-label="'+esc(p.name)+'宮是什麼意思">'+esc(p.name)+'</button><span class="gz">'+esc(p.heavenlyStem+p.earthlyBranch)+'</span>'+
       (p.isBodyPalace?'<span class="badge">身</span>':'')+
       '<div class="stars">'+(stars||'<span class="empty">（無主星）</span>')+'</div>'+
       (dec?'<span class="dec">'+dec+'</span>':'');
@@ -236,7 +294,7 @@ function renderChart(a,ctx){
   });
 }
 
-$('btn-again').addEventListener('click',function(){$('screen-result').hidden=true;$('screen-form').hidden=false;window.scrollTo(0,0);});
+$('btn-again').addEventListener('click',function(){closePop();clearHash();$('screen-result').hidden=true;$('screen-form').hidden=false;window.scrollTo(0,0);});
 
 $('btn-share').addEventListener('click',function(){
   gc('ziwei-share');
@@ -247,4 +305,5 @@ $('btn-share').addEventListener('click',function(){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,function(){note.textContent=url;});}
   else{note.textContent=url;}
 });
+restoreFromUrl();
 })();
