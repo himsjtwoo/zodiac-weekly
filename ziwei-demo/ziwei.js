@@ -221,12 +221,15 @@ function guideOf(name){for(var i=0;i<PALACE_GUIDE.length;i++){if(PALACE_GUIDE[i]
 function starNames(p){return p.majorStars.map(function(s){return s.name;});}
 var BLUR='○○○○○○○○○○○○○○○○';
 function lockedBlock(label){
-  return '<a class="locked" href="'+LINE_URL+'" target="_blank" rel="noopener"><span class="lock-lines" aria-hidden="true"><i></i><i></i><i class="s"></i></span>'+
-    '<span class="lock-msg">🔒 '+label+'</span><span class="btn-hook">找老師看這一段</span></a>';
+  return '<div class="locked"><span class="lock-lines" aria-hidden="true"><i></i><i></i><i class="s"></i></span>'+
+    '<span class="lock-msg">🔒 '+label+'</span>';
+}
+function lineBtn(label,ev){
+  return '<a class="btn-hook" href="'+LINE_URL+'" target="_blank" rel="noopener" data-gc="'+ev+'">'+esc(label)+' <span aria-hidden="true">→</span></a>';
 }
 var SVC='../lunyuantang/';
 function svcLink(page,label,ev){
-  return '<a class="svc-link" href="'+SVC+page+'.html" data-gc="'+ev+'">'+esc(label)+' <span aria-hidden="true">→</span></a>';
+  return '<a class="btn-hook" href="'+SVC+page+'.html" data-gc="'+ev+'">'+esc(label)+' <span aria-hidden="true">→</span></a>';
 }
 function renderHooks(a){
   var ming=a.palaces.filter(function(p){return p.name==='命宮';})[0];
@@ -249,8 +252,7 @@ function renderHooks(a){
       '<div class="h-part"><h4>你常卡住的地方</h4><p class="h-text cut">'+esc(t[2])+'<span class="blur-inline" aria-hidden="true">'+BLUR+'</span></p></div>';
   }else{h1+='<p class="h-text">這一段要看整張盤才說得準。</p>';}
   if(note)h1+='<p class="h-note">'+esc(note)+'</p>';
-  h1+=lockedBlock('後面，老師看完整張盤才說得準')+
-    '<div class="svc-inline">'+svcLink('mingpan','讓老師幫你看整張盤','ziwei-to-mingpan-personality')+'</div></article>';
+  h1+=lockedBlock('後面，老師看完整張盤才說得準')+svcLink('mingpan','讓老師幫你看整張盤','ziwei-to-mingpan-personality')+'</div></article>';
   out+=h1;
   // 2 身宮
   var bp=a.palaces.filter(function(p){return p.isBodyPalace;})[0];
@@ -260,23 +262,20 @@ function renderHooks(a){
   }else if(bp){
     h2+='<h3>你後半生的重心，會慢慢移到「'+esc(bp.name)+'宮」</h3><p class="h-text">也就是「'+esc(guideOf(bp.name))+'」這一塊，會越來越成為你心力投注的地方。</p>';
   }
-  h2+=lockedBlock('為什麼會這樣、會怎麼影響你的選擇')+'</article>';
+  h2+=lockedBlock('為什麼會這樣、會怎麼影響你的選擇')+lineBtn('找老師聊聊你的命盤','ziwei-hook-body')+'</div></article>';
   out+=h2;
   // 3 2027 流年
   var hz=a.horoscope('2027-6-15'),fp=a.palaces[hz.yearly.index];
   var fs=starNames(fp);
   var h3='<article class="hook h3" data-hook="2027"><div class="hook-top"><span class="hook-badge">明年</span>'+tag+'</div><h3>2027，你的流年走到「'+esc(fp.name)+'宮」</h3>'+
     '<p class="h-text">明年你的注意力，會被帶到「'+esc(guideOf(fp.name))+'」這一塊。'+(fs.length?'那一宮坐著「'+esc(fs.join('、'))+'」。':'')+'</p>'+
-    lockedBlock('這一年適合做什麼、要留意什麼')+
-    '<div class="svc-inline">'+svcLink('liunian','看你 2027 整年怎麼走','ziwei-to-liunian-2027')+'</div></article>';
+    lockedBlock('這一年適合做什麼、要留意什麼')+svcLink('liunian','看你 2027 整年怎麼走','ziwei-to-liunian-2027')+'</div></article>';
   out+=h3;
   // 4 被點名
   var jiName=hz.yearly.mutagen[3],jp=jiName?a.star(jiName).palace():null;
   var h4='<article class="hook h4" data-hook="flagged"><div class="hook-top"><span class="hook-badge">被點名</span>'+tag+'</div><h3>你的盤上有一宮，明年被點名了</h3>';
   if(jp){h4+='<p class="h-big">「'+esc(jp.name)+'宮」</p><p class="h-text">（'+esc(guideOf(jp.name))+'）明年需要特別留意。不是要嚇你，是提早知道，就能提早準備。</p>';}
-  h4+=lockedBlock('是什麼原因、怎麼提早準備')+
-    '<p class="svc-ask">有一件具體的事想問清楚？</p>'+
-    '<div class="svc-inline">'+svcLink('bugua','卜卦：針對一件事問清楚','ziwei-to-bugua-flagged')+'</div></article>';
+  h4+=lockedBlock('是什麼原因、怎麼提早準備')+svcLink('bugua','針對一件事問清楚（卜卦）','ziwei-to-bugua-flagged')+'</div></article>';
   out+=h4;
   $('r-hooks-list').innerHTML=out;
   return {primary:primary,ming:names,body:bp&&bp.name,flow:fp.name+(fs.length?'/'+fs.join('、'):''),flagged:jp&&jp.name};

@@ -152,3 +152,7 @@ select{width:100%;font:inherit;font-size:16px;padding:11px 8px;border:1px solid 
 .svc-card span{font-size:14px;line-height:1.6;color:var(--ink-soft)}
 .svc-card em{font-style:normal;font-size:13px;font-weight:700;color:var(--brick);margin-top:auto}
 @media (max-width:359px){.svc-grid{grid-template-columns:1fr}}
+
+/* v4：鎖區不再是連結，按鈕放在鎖區內，每塊只有一顆 */
+.locked{cursor:default}
+.locked .btn-hook{margin-top:2px}
