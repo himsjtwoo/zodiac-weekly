@@ -64,6 +64,7 @@ body{overflow-x:hidden}
 .foot h4{font-family:"Noto Serif TC",serif;font-weight:700;font-size:22px;color:var(--accent);margin-top:6px}
 .line{display:inline-block;margin-top:28px;background:var(--green);color:#fff;text-decoration:none;padding:14px 30px;font-size:14px;letter-spacing:.16em;font-weight:500;border-radius:2px}
 .foot .brand{margin-top:26px}
+.footcopy{font-family:"Noto Serif TC",serif;font-weight:700;font-size:20px;line-height:1.8;max-width:640px;margin:0 auto}
 /* float */
 .fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;z-index:9}
 .fab button{width:38px;height:38px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
@@ -89,8 +90,7 @@ body{overflow-x:hidden}
   <section class="result" id="result"></section>
 </main>
 <footer class="foot" id="book">
-  <h3>加入官方Line</h3><h4>預約專屬個人解析</h4>
-  <a class="line" id="line" target="_blank" rel="noopener" data-goatcounter-click="tishen-1218-line">✦ 論緣堂官方LINE</a>
+  <p class="footcopy">公開占卜只看大方向；想知道那個人會不會再次走進你的生命、你們還有沒有機會，請點選官方 LINE 圖文選單的「我要預約」看你的盤。🤩</p>
   <div class="brand" id="brand2"></div>
 </footer>
 <div class="fab"><button aria-label="上" onclick="scrollTo({top:0})">↑</button><button aria-label="下" onclick="scrollTo({top:document.body.scrollHeight})">↓</button></div>
@@ -107,7 +107,7 @@ $('h1').innerHTML=hl(h,esc(D.keyword));
 $('sub').innerHTML=rich(D.subtitle);
 $('brand1').textContent=$('brand2').textContent=D.brand;
 $('q').innerHTML=rich(D.question);$('hint').textContent=D.pick_hint;
-$('line').href=D.line_url;
+if($('line'))$('line').href=D.line_url;
 $('grid').innerHTML=D.cards.map((c,i)=>`<div class="card" data-i="${i}" role="button" tabindex="0"><div class="opt">選項 ${i+1}</div><img src="${esc(c.img)}" alt="選項 ${i+1}" loading="lazy"><span class="btn">查看解析</span></div>`).join('');
 function pick(i,scroll){
   document.querySelectorAll('.card').forEach(el=>el.classList.toggle('on',+el.dataset.i===i));
