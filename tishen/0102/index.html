@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一月運勢指引・解析頁</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2d2d2c;--cream:#f9f5f2;--accent:#c4643c;--muted:#8f8780;--line:#e6dfd8;--green:#06c755}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+.serif{font-family:"Noto Serif TC",serif}
+em{font-style:normal;color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{background:var(--ink);color:#fff;text-align:center;padding:64px 20px 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:40%;width:260px;height:260px;border:1px solid rgba(255,255,255,.07);border-radius:50%}
+.tagbox{display:inline-block;border:1px solid rgba(255,255,255,.35);padding:7px 16px;font-size:12px;letter-spacing:.32em;color:#d8d2cc;margin-bottom:26px}
+.hero h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(30px,8.6vw,44px);line-height:1.38;letter-spacing:.02em}
+.hero .sub{margin-top:20px;font-size:14px;line-height:1.9;color:#bdb6af;letter-spacing:.08em}
+.brand{margin-top:34px;font-size:12px;letter-spacing:.4em;color:#77716b;font-family:"Noto Serif TC",serif}
+/* choose */
+.choose{padding:48px 0 12px;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.34em;color:var(--accent)}
+.choose h2{font-family:"Noto Serif TC",serif;font-weight:700;font-size:24px;margin:12px 0 14px}
+.choose p{font-size:13.5px;line-height:1.9;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:3px;padding:14px 10px 16px;cursor:pointer;text-align:center;transition:.2s;-webkit-tap-highlight-color:transparent}
+.card .opt{font-size:11px;letter-spacing:.3em;color:var(--muted);margin-bottom:10px}
+.card img{width:100%;max-width:200px;aspect-ratio:4/5;object-fit:cover;display:block;margin:0 auto}
+.card .btn{display:inline-block;margin-top:12px;border:1px solid var(--ink);padding:6px 14px;font-size:12px;letter-spacing:.2em;color:var(--ink);background:#fff;transition:.2s}
+.card.on{border-color:var(--accent);background:#fff7f3}
+.card.on .btn{background:var(--accent);border-color:var(--accent);color:#fff}
+/* result */
+.result{display:none;border-top:1px solid var(--line);margin-top:36px;padding:32px 0 8px}
+.result.show{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rhead{display:flex;gap:16px;align-items:flex-start}
+.rhead>div{flex:1;min-width:0}
+.rsub,.rtitle{overflow-wrap:anywhere}
+body{overflow-x:hidden}
+.rhead img{width:104px;aspect-ratio:4/5;object-fit:cover;flex:none}
+.rlabel{font-size:11px;letter-spacing:.28em;color:var(--accent)}
+.rtitle{font-family:"Noto Serif TC",serif;font-weight:900;font-size:23px;line-height:1.35;margin:8px 0 6px}
+.rsub{font-family:"Noto Serif TC",serif;font-weight:700;font-size:15px;line-height:1.6;color:var(--accent)}
+.meta{display:flex;gap:10px;margin-top:12px;font-size:12.5px;line-height:1.7;align-items:baseline}
+.meta .k{flex:none;color:var(--muted);letter-spacing:.14em;font-size:11.5px}
+.meta .stars{color:var(--accent);letter-spacing:.12em;font-size:16px}
+.meta .v{color:#4a4541}
+.rbody{background:#fff;border:1px solid var(--line);border-radius:3px;padding:24px 20px;margin-top:22px}
+.rbody p{font-size:15px;line-height:1.95;margin-bottom:14px;color:#3a3633}
+.rbody p:last-child{margin-bottom:0}
+.rbody b{color:var(--ink);font-weight:700}
+.rsum{background:var(--ink);color:#fff;padding:20px 20px 22px;margin-top:16px}
+.rsum .k{font-size:11px;letter-spacing:.28em;color:var(--accent);margin-bottom:8px}
+.rsum .t{font-size:14.5px;line-height:1.9;color:#e7e1db}
+.rsum .s{font-family:"Noto Serif TC",serif;font-weight:700;font-size:17px;line-height:1.7;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.racts{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.racts a{border:1px solid var(--line);background:#fff;padding:9px 14px;font-size:12.5px;letter-spacing:.14em;color:var(--ink);text-decoration:none}
+/* footer */
+.foot{background:var(--ink);color:#fff;text-align:center;padding:56px 20px 44px;margin-top:48px}
+.foot h3{font-family:"Noto Serif TC",serif;font-weight:700;font-size:22px}
+.foot h4{font-family:"Noto Serif TC",serif;font-weight:700;font-size:22px;color:var(--accent);margin-top:6px}
+.line{display:inline-block;margin-top:28px;background:var(--green);color:#fff;text-decoration:none;padding:14px 30px;font-size:14px;letter-spacing:.16em;font-weight:500;border-radius:2px}
+.foot .brand{margin-top:26px}
+.footcopy{font-family:"Noto Serif TC",serif;font-weight:700;font-size:20px;line-height:1.8;max-width:640px;margin:0 auto}
+/* float */
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;z-index:9}
+.fab button{width:38px;height:38px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
+@media (min-width:640px){.grid{gap:16px}.rhead>div{flex:1;min-width:0}
+.rsub,.rtitle{overflow-wrap:anywhere}
+body{overflow-x:hidden}
+.rhead img{width:150px}.rtitle{font-size:27px}.hero{padding:84px 20px 64px}}
+</style></head>
+<body>
+<header class="hero" id="top">
+  <div class="tagbox" id="tag"></div>
+  <h1 id="h1"></h1>
+  <div class="sub" id="sub"></div>
+  <div class="brand" id="brand1"></div>
+</header>
+<main class="wrap">
+  <section class="choose" id="choose">
+    <div class="eyebrow">CHOOSE YOUR CARD</div>
+    <h2>憑<em>第一直覺</em>選一張牌</h2>
+    <p id="q"></p><p id="hint"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section class="result" id="result"></section>
+</main>
+<footer class="foot" id="book">
+  <p class="footcopy">看完之後，回到官方 LINE 的對話，可以直接跟我們預約，或直接把你的問題打在對話裡。老師會直接跟你討論，你的狀況適合什麼樣的服務。</p>
+  <div class="brand" id="brand2"></div>
+</footer>
+<div class="fab"><button aria-label="上" onclick="scrollTo({top:0})">↑</button><button aria-label="下" onclick="scrollTo({top:document.body.scrollHeight})">↓</button></div>
+<script id="data" type="application/json">{"slug":"0102","date":"2027-01-02","page_title":"一月運勢指引・解析頁","series":"一月運勢","type_label":"大眾占卜","headline":"2027 年 1 月 一月運勢指引","headline_break_after":"2027 年 1 月","keyword":"一月運勢指引","subtitle":"新的一年正式展開，你的運勢會如何起步？\n一月，是新一年的起點。\n有些事情適合主動爭取，有些則需要耐心等待。\n靜下心來，憑直覺選一張牌，\n看看一月有哪些機會與提醒。","brand":"論緣堂 msjtwoo","question":"選一張最有感覺的牌","pick_hint":"點選你在輪播中選的那張牌","result_short_label":"牌卡","line_url":"https://lin.ee/YxzXyc0","cards":[{"title":"目標明確，財路漸開","subtitle":"機會值得爭取，但成果還需要時間","body":["新的一年開始，這個月的你對於自己想要的東西會有比較明確的方向，也會比過去更有積極爭取的動力。","可能想提高收入、爭取更好的工作待遇、拓展事業，或是完成一件自己已經計畫很久的事情。這個月確實有機會接觸到對自己有利的資源，也可能透過主動爭取，獲得新的賺錢機會或更好的工作條件。","不過，事情的發展可能沒有想像中那麼快。","例如談到一個不錯的合作，卻遲遲沒有正式確認；原本期待的收入有所增加，但實際到手的金額不如預期。甚至花了不少時間與心力，最後卻沒有得到相對應的成果。","這個月最需要注意的是，不要因為太想達成目標，就變得過於強硬或失去耐心。尤其在與他人談條件時，適度保留協商的空間，會比一味堅持自己的立場更有利。"],"meta_label":"1 月關鍵字","meta_value":"積極爭取、財運機會、成果未定","summary_label":"本月行動指引","summary":"有機會就主動爭取，但在成果真正到手以前，不要過早認定事情已經成功。","summary_strong":"一月適合替目標開路，不必急著要求所有努力立刻得到回報。","img":"img/card1.jpg"},{"title":"財庫受阻，累積不易","subtitle":"比起開拓新局，更重要的是守好已有的資源","body":["這組在一月份最需要留意的，就是金錢與資源的運用。","本身並不是沒有賺錢的能力，也可能已經累積了一定的存款、工作經驗或其他可以運用的資源。但這個月容易出現收入與支出不成比例，或是原本預期能夠累積下來的東西，最後卻沒有真正留下來。","例如收入明明不差，月底卻發現存款沒有增加；原本想替新的一年準備一筆資金，卻突然多出幾筆必要的開銷。工作上也可能投入不少時間、金錢或人力，但事情沒有順利發展起來。","尤其需要留意那些已經持續投入一段時間，卻始終沒有看見實際成效的事情。","有時候不是投入得不夠，而是目前的方式本身就存在問題。若只是因為捨不得之前付出的成本，而繼續投入，反而容易造成更多消耗。"],"meta_label":"1 月關鍵字","meta_value":"財務整理、資源消耗、保守經營","summary_label":"本月行動指引","summary":"重新盤點手上的資源，檢視每一筆支出是否真的有必要，也要懂得適時停止沒有效益的投入。","summary_strong":"這個月不一定要賺得更多，先把已經擁有的東西守好，就是替新的一年打下基礎。","img":"img/card2.jpg"},{"title":"思緒未定，逐漸好轉","subtitle":"別急著控制結果，先把自己安頓好","body":["這個月的內心狀態可能比較容易反覆。","有時候覺得自己已經想清楚了，隔了幾天卻又開始猶豫；明明已經做好的決定，也可能因為別人的一句話或自己的情緒變化，而重新陷入思考。","尤其當事情沒有按照預期發展時，會更想掌握事情的走向，希望所有問題都能趕快得到一個明確的答案。","工作上可能反覆修改計畫，感情上則容易因為對方的態度而影響自己的心情。甚至明明知道不需要想那麼多，卻還是忍不住一直分析對方的言行。","不過，這個月值得期待的是，原本困擾自己的問題有機會逐漸改善。雖然過程中仍然可能出現反覆，但已經不像之前那樣一直陷在同一個狀態裡。","最需要注意的是，不要在情緒還不穩定的時候，急著替自己或別人做出決定。"],"meta_label":"1 月關鍵字","meta_value":"情緒起伏、掌控慾、逐步改善","summary_label":"本月行動指引","summary":"當自己又開始想很多的時候，試著區分哪些是實際發生的事情，哪些只是自己的猜測。","summary_strong":"不必要求自己馬上恢復到最好的狀態，有些事情只要比昨天更好一點，就已經是在往前走了。","img":"img/card3.jpg"},{"title":"目標堅定，貴人相助","subtitle":"一月適合主動出擊，讓計畫逐漸成形","body":["這組是四組之中，整體發展相對值得期待的一組。","這個月對於自己想完成的事情，會有比較明確的想法，也比較知道該透過什麼方式達成目標。一旦認定了方向，就會願意花時間與心力持續朝那個方向努力。","同時，這個月也有不錯的貴人運，尤其可以留意身邊的女性主管、同事、朋友或長輩所提供的資訊與協助。","例如原本不知道該如何開始的計畫，剛好有人願意分享經驗；想爭取的工作機會，有人主動推薦，或是正在進行的事情，終於找到適合的合作對象。","原本只是想法的事情，也有機會在這個月逐漸變成具體的計畫，甚至看見初步的成果。","不過，這組也容易因為太過堅持自己的目標，而忽略其他可能更適合自己的方法。當有人願意給予建議時，不妨多聽一些，不需要凡事都照著原本設定的方式進行。"],"meta_label":"1 月關鍵字","meta_value":"目標實踐、貴人協助、初步成果","summary_label":"本月行動指引","summary":"把想做的事情具體化，主動尋找適合的資源，也不要吝於向有經驗的人請教。","summary_strong":"這個月不妨對自己多一點信心。方向已經逐漸明確，接下來要做的，就是讓想法真正落地。","img":"img/card4.jpg"}]}</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const hl=(s,k)=>k?s.split(k).join('<em>'+k+'</em>'):s;
+const $=id=>document.getElementById(id);
+$('tag').textContent=`${D.type_label} · ${D.series}`;
+let h=esc(D.headline);['2027 年 1 月'].forEach(k=>{h=h.replace(k,k+'<br>');});
+$('h1').innerHTML=hl(h,esc(D.keyword));
+$('sub').innerHTML=rich(D.subtitle);
+$('brand1').textContent=$('brand2').textContent=D.brand;
+$('q').innerHTML=rich(D.question);$('hint').textContent=D.pick_hint;
+if($('line'))$('line').href=D.line_url;
+$('grid').innerHTML=D.cards.map((c,i)=>`<div class="card" data-i="${i}" role="button" tabindex="0"><div class="opt">選項 ${i+1}</div><img src="${esc(c.img)}" alt="選項 ${i+1}" loading="lazy"><span class="btn">查看解析</span></div>`).join('');
+function pick(i,scroll){
+  document.querySelectorAll('.card').forEach(el=>el.classList.toggle('on',+el.dataset.i===i));
+  const c=D.cards[i],r=$('result');
+  const meta=c.rating!=null?`<span class="stars">${'★'.repeat(c.rating)}${'☆'.repeat(5-c.rating)}</span><span class="v">${c.rating}/5</span>`:`<span class="v">${rich(c.meta_value)}</span>`;
+  r.innerHTML=`<div class="rhead"><img src="${esc(c.img)}" alt=""><div>
+    <div class="rlabel">CARD 0${i+1} · ${esc(D.result_short_label)}解析</div>
+    <div class="rtitle">${rich(c.title)}</div><div class="rsub">${rich(c.subtitle)}</div>
+    ${(c.meta_label||c.meta_value||c.rating!=null)?`<div class="meta"><span class="k">${esc(c.meta_label||'')}</span>${meta}</div>`:''}</div></div>
+    <div class="rbody">${c.body.map(p=>`<p>${rich(p)}</p>`).join('')}</div>
+    ${(c.summary_label||c.summary||c.summary_strong)?`<div class="rsum">${c.summary_label?`<div class="k">${esc(c.summary_label)}</div>`:''}${c.summary?`<div class="t">${rich(c.summary)}</div>`:''}${c.summary_strong?`<div class="s">${rich(c.summary_strong)}</div>`:''}</div>`:''}
+    <div class="racts"><a href="#choose">↑ 重新選牌</a><a href="#book">預約個人解析 ↓</a></div>`;
+  r.classList.add('show');
+  if(scroll)r.scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#card'+(i+1));
+}
+document.querySelectorAll('.card').forEach(el=>{el.onclick=()=>pick(+el.dataset.i,true);el.onkeydown=e=>{if(e.key==='Enter')pick(+el.dataset.i,true)}});
+const m=location.hash.match(/^#card([1-4])$/);if(m)pick(+m[1]-1,false);
+</script>
+<script data-goatcounter="https://seekonnect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(()=>{
+ const pending=[];
+ function send(){
+   if(!window.goatcounter||typeof goatcounter.count!=='function')return;
+   while(pending.length)goatcounter.count(pending.shift());
+ }
+ function track(name,title){
+   pending.push({event:true,path:'tishen-0102-'+name,title});
+   send();
+ }
+ window.addEventListener('load',send);
+ const gc=document.querySelector('script[data-goatcounter]');
+ if(gc)gc.addEventListener('load',send);
+ function action(target){
+   if(!(target instanceof Element))return null;
+   const card=target.closest('.card');
+   if(card){const n=+card.dataset.i+1;return ['card'+n,'牌卡 '+n+' 查看解析'];}
+   const a=target.closest('.racts a');
+   if(a&&a.getAttribute('href')==='#choose')return ['repick','重新選牌'];
+   if(a&&a.getAttribute('href')==='#book')return ['booking','預約個人解析'];
+   return null;
+ }
+ document.addEventListener('click',e=>{const a=action(e.target);if(a)track(...a);});
+ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target instanceof Element&&e.target.matches('.card')){const a=action(e.target);if(a)track(...a);}});
+})();
+</script>
+</body></html>
